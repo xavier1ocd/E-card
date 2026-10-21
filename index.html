@@ -421,6 +421,31 @@
             margin-top: 4px;
             display: block;
         }
+
+        /* PDF / PRINT SPECIFIC STYLING (PAGE BREAK PER FAMILY) */
+        @media print {
+            body {
+                background: white !important;
+                padding: 0 !important;
+            }
+            .container, .panel-box, #adminDashboard > *:not(#allFamiliesPrintContainer) {
+                display: none !important;
+            }
+            #allFamiliesPrintContainer {
+                display: block !important;
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .family-data-card {
+                page-break-after: always;
+                break-after: page;
+                border: 1px solid #000 !important;
+                box-shadow: none !important;
+                margin: 0 !important;
+                margin-bottom: 20px !important;
+            }
+        }
     </style>
 </head>
 <body>
@@ -466,7 +491,7 @@
             <!-- REMEMBRANCE & EVENTS DASHBOARD -->
             <div class="panel-box events-box">
                 <h2 style="color: #8e44ad; margin-bottom: 8px;">🎉 REMEMBRANCE & EVENTS TRACKER</h2>
-                <p style="font-size: 0.8rem; color: #4a235a; margin: 0 0 12px 0;">மாதம் அல்லது தேதி வாரியாகப் பிறந்தநாள், திருமண நாள் மற்றும் நினைவஞ்சலி நாட்களைக் கண்டறியலாம்.</p>
+                <p style="font-size: 0.8rem; color: #4a235a; margin: 0 0 12px 0;">மாதம் அல்லது தேதி வாரியாகப் பிறந்தநாள், திருமண நாள் மற்றும் நினைவஞ்சலி நாட்கළைக் கண்டறியலாம்.</p>
                 <div class="form-row">
                     <div class="form-group" style="margin:0;">
                         <label style="color: #8e44ad;">Select Month (மாதம்)</label>
@@ -655,9 +680,15 @@
                 <input type="file" id="importFileInput" class="hidden" accept=".json" onchange="importOfflineDataFile(event)">
             </div>
 
+            <!-- NEW EXPORT PDF BUTTON -->
+            <button style="background: #d35400; padding: 13px; margin-top: 8px; font-size: 1rem;" onclick="exportAllFamiliesToPDF()">📑 Export PDF (Family Cards - Page by Page)</button>
+
             <button style="background: #adb5bd; margin-top: 8px; color: #333;" onclick="resetForm()">🔄 Clear Entry Workspace</button>
         </div>
     </div>
+
+    <!-- HIDDEN CONTAINER FOR PRINTING ALL FAMILY CARDS PAGE-BY-PAGE -->
+    <div id="allFamiliesPrintContainer" class="hidden"></div>
 
     <script>
         const CLOUD_API_GATEWAY_URL = "https://script.google.com/macros/s/AKfycbzjMGz7XFNRF3DXNLQNo_bRaeCHrCOs91rqw4GMAenA1ToO-V_7A11SioTPAEvYc6RqRA/exec";
@@ -679,7 +710,6 @@
             fetchCloudDataOnLoad();
         });
 
-        // ❌ REMOVE FAMILY PHOTO FUNCTION
         function removeFamilyPhoto() {
             document.getElementById('familyHeroPhotoUrl').value = '';
             document.getElementById('familyHeroPhotoPreview').src = '';
@@ -688,7 +718,6 @@
             document.getElementById('familyUploadStatus').style.color = '#dc2626';
         }
 
-        // ❌ REMOVE MEMBER PHOTO FUNCTION
         function removeMemberPhoto() {
             document.getElementById('memberPhotoUrl').value = '';
             document.getElementById('memberPhotoPreview').src = '';
@@ -1133,7 +1162,6 @@
             outDiv.innerHTML = `<div style="background:#e6f4ea; color:#137333; padding:8px; border-radius:6px; font-weight:bold; font-size:0.85rem; margin-bottom:8px;">📊 Count Total: ${matchingPeople.length} Parishioners Located</div>${rowsHTML}`;
         }
 
-        // PERFECT SAVE & CLOUD UPDATER FUNCTION
         function saveFamilyToMemoryBundle() {
             const serialNo = document.getElementById('fNo').value.trim();
             if(!serialNo) return alert("Family Card Number tracking key missing!");
@@ -1198,6 +1226,69 @@
                 }
             };
             fileReader.readAsText(event.target.files[0]);
+        }
+
+        // EXPORT ALL FAMILies TO PDF PAGE-BY-PAGE FUNCTION
+        function exportAllFamiliesToPDF() {
+            const familyKeys = Object.keys(masterDatabaseFile);
+            if (familyKeys.length === 0) {
+                alert("⚠️ பதிவேட்டில் எந்த குடும்பத் தகவலும் இல்லை!");
+                return;
+            }
+
+            const printContainer = document.getElementById('allFamiliesPrintContainer');
+            printContainer.innerHTML = '';
+
+            familyKeys.forEach(key => {
+                const family = masterDatabaseFile[key];
+                let familyHeroHTML = family.familyPhoto ? `<img src="${family.familyPhoto}" class="family-hero-photo" alt="Family Portrait">` : '';
+
+                let mList = Array.isArray(family.members) ? family.members : [];
+                if (typeof family.members === 'string') {
+                    try { mList = JSON.parse(family.members); } catch(e){}
+                }
+
+                let membersCardsHTML = mList.map(m => {
+                    const avatarSrc = m.photo || "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 24 24' fill='%23ccc'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>";
+                    const liveAge = m.dob ? computeAgeFromDOB(m.dob) : (m.age || 'N/A');
+
+                    return `
+                        <div class="visual-member-card">
+                            <img src="${avatarSrc}" class="member-avatar" alt="Avatar">
+                            <div class="member-details">
+                                <p class="member-name-heading">${m.name}</p>
+                                <span style="font-size:0.8rem; color:#555;">Age: <b>${liveAge}</b> | Vocation: <b>${m.work || '-'}</b></span>
+                                <div class="sacramental-grid">
+                                    <div class="sacrament-item">🎂 <b>DOB:</b> ${m.dob || '-'}</div>
+                                    <div class="sacrament-item">🕊️ <b>Bap:</b> ${m.bap || '-'} ${m.bapPlace ? `(${m.bapPlace})` : ''}</div>
+                                    <div class="sacrament-item">🍞 <b>Comm:</b> ${m.comm || '-'} ${m.commPlace ? `(${m.commPlace})` : ''}</div>
+                                    <div class="sacrament-item">🔥 <b>Conf:</b> ${m.conf || '-'} ${m.confPlace ? `(${m.confPlace})` : ''}</div>
+                                    <div class="sacrament-item">💍 <b>Wed:</b> ${m.mar || '-'} ${m.marPlace ? `(${m.marPlace})` : ''}</div>
+                                    ${m.death ? `<div class="sacrament-item" style="color:#721c24;">✝ <b>Demise:</b> ${m.death}${m.deathPlace ? `(${m.deathPlace})` : ''}</div>` : ''}
+                                </div>
+                            </div>
+                        </div>`;
+                }).join('');
+
+                if(mList.length === 0) membersCardsHTML = `<p style="font-size:0.85rem; color:#777; font-style:italic;">No family members listed.</p>`;
+
+                printContainer.innerHTML += `
+                    <div class="family-data-card">
+                        <div class="card-header">
+                            <h3 class="card-title">⛪ OUR LADY OF MOUNT CARMEL PARISH CARD</h3>
+                            <div class="card-id-badge">CARD NO: ${family.fNo}</div>
+                        </div>
+                        ${familyHeroHTML}
+                        <div class="card-info-box">
+                            <b>⛪ Anbiyam Unit (NBM):</b> ${family.anbiyam || 'Not Specified'}<br>
+                            <b>🏠 Address:</b> ${family.address || 'Not Added'}
+                        </div>
+                        <p style="font-size:0.8rem; font-weight:bold; color:var(--primary-velvet); margin:0 0 8px 0; text-transform:uppercase;">Family Members Registry Matrix</p>
+                        ${membersCardsHTML}
+                    </div>`;
+            });
+
+            window.print();
         }
 
         function generateVisualDisplayBox(family, elementId, key) {

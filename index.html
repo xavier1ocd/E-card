@@ -412,7 +412,7 @@
         }
 
         .hidden {
-            display: none;
+            display: none !important;
         }
 
         .upload-status {
@@ -422,13 +422,18 @@
             display: block;
         }
 
-        /* PDF / PRINT SPECIFIC STYLING (PAGE BREAK PER FAMILY) */
+        /* PRINT & PDF SPECIFIC STYLING FIXES */
         @media print {
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
             body {
                 background: white !important;
                 padding: 0 !important;
+                margin: 0 !important;
             }
-            .container, .panel-box, #adminDashboard > *:not(#allFamiliesPrintContainer) {
+            .container {
                 display: none !important;
             }
             #allFamiliesPrintContainer {
@@ -440,10 +445,25 @@
             .family-data-card {
                 page-break-after: always;
                 break-after: page;
-                border: 1px solid #000 !important;
+                border: 2px solid var(--primary-velvet) !important;
                 box-shadow: none !important;
-                margin: 0 !important;
-                margin-bottom: 20px !important;
+                margin: 0 0 20px 0 !important;
+                padding: 15px !important;
+                background: #ffffff !important;
+            }
+            .family-hero-photo {
+                max-height: 220px !important;
+                object-fit: contain !important;
+                display: block !important;
+            }
+            .member-avatar {
+                width: 75px !important;
+                height: 75px !important;
+                object-fit: contain !important;
+                display: block !important;
+            }
+            .btn-delete, button, a[href^="https://www.google.com/maps"] {
+                display: none !important;
             }
         }
     </style>
@@ -491,7 +511,7 @@
             <!-- REMEMBRANCE & EVENTS DASHBOARD -->
             <div class="panel-box events-box">
                 <h2 style="color: #8e44ad; margin-bottom: 8px;">🎉 REMEMBRANCE & EVENTS TRACKER</h2>
-                <p style="font-size: 0.8rem; color: #4a235a; margin: 0 0 12px 0;">மாதம் அல்லது தேதி வாரியாகப் பிறந்தநாள், திருமண நாள் மற்றும் நினைவஞ்சலி நாட்கළைக் கண்டறியலாம்.</p>
+                <p style="font-size: 0.8rem; color: #4a235a; margin: 0 0 12px 0;">மாதம் அல்லது தேதி வாரியாகப் பிறந்தநாள், திருமண நாள் மற்றும் நினைவஞ்சலி நாட்களைக் கண்டறியலாம்.</p>
                 <div class="form-row">
                     <div class="form-group" style="margin:0;">
                         <label style="color: #8e44ad;">Select Month (மாதம்)</label>
@@ -680,14 +700,14 @@
                 <input type="file" id="importFileInput" class="hidden" accept=".json" onchange="importOfflineDataFile(event)">
             </div>
 
-            <!-- NEW EXPORT PDF BUTTON -->
-            <button style="background: #d35400; padding: 13px; margin-top: 8px; font-size: 1rem;" onclick="exportAllFamiliesToPDF()">📑 Export PDF (Family Cards - Page by Page)</button>
+            <!-- EXPORT PDF BUTTON -->
+            <button style="background: #d35400; padding: 13px; margin-top: 8px; font-size: 1rem;" onclick="exportAllFamiliesToPDF()">📄 Save / Export as PDF (Family Cards)</button>
 
             <button style="background: #adb5bd; margin-top: 8px; color: #333;" onclick="resetForm()">🔄 Clear Entry Workspace</button>
         </div>
     </div>
 
-    <!-- HIDDEN CONTAINER FOR PRINTING ALL FAMILY CARDS PAGE-BY-PAGE -->
+    <!-- HIDDEN CONTAINER FOR PRINTING / SAVING ALL FAMILY CARDS TO PDF PAGE-BY-PAGE -->
     <div id="allFamiliesPrintContainer" class="hidden"></div>
 
     <script>
@@ -970,7 +990,7 @@
                 listContainer.innerHTML += `
                     <div style="background:#f8f9fa; border:1px solid #cbd5e1; border-radius:6px; padding:8px; margin-bottom:6px;">
                         <b>👤 ${m.name}</b> (Age: ${m.liveAge})<br>
-                        <span style="font-size:0.75rem; color:#555;">Family Card Key: <b>#${m.familyNo}</b> | Unit: <b>${m.anbiyam || 'N/A'}</b></span>
+                        <span style="font-size:0.75rem; color:#555;">Phone: <b>${m.phone || 'N/A'}</b> | Family Card Key: <b>#${m.familyNo}</b> | Unit: <b>${m.anbiyam || 'N/A'}</b></span>
                     </div>`;
             });
         }
@@ -1140,6 +1160,7 @@
                         matchingPeople.push({
                             name: m.name,
                             age: ageNum,
+                            phone: m.phone || 'N/A',
                             anbiyam: family.anbiyam || 'Not Assigned',
                             cardNo: family.fNo
                         });
@@ -1154,7 +1175,7 @@
 
             let rowsHTML = matchingPeople.map(p => `
                 <div class="analytics-result-row">
-                    👤 <b>${p.name}</b> (Age: ${p.age}) <br>
+                    👤 <b>${p.name}</b> (Age: ${p.age}) | 📞 Phone: <b>${p.phone}</b><br>
                     <span style="font-size:0.75rem; color:#475569;">⛪ NBM Unit: <b>${p.anbiyam}</b> | 📇 Family Card Key: <b>#${p.cardNo}</b></span>
                 </div>
             `).join('');
@@ -1228,7 +1249,7 @@
             fileReader.readAsText(event.target.files[0]);
         }
 
-        // EXPORT ALL FAMILies TO PDF PAGE-BY-PAGE FUNCTION
+        // EXPORT ALL FAMILIES TO PDF FUNCTION (WITH PHOTOS AND PHONE NUMBERS INCLUDED)
         function exportAllFamiliesToPDF() {
             const familyKeys = Object.keys(masterDatabaseFile);
             if (familyKeys.length === 0) {
@@ -1241,7 +1262,7 @@
 
             familyKeys.forEach(key => {
                 const family = masterDatabaseFile[key];
-                let familyHeroHTML = family.familyPhoto ? `<img src="${family.familyPhoto}" class="family-hero-photo" alt="Family Portrait">` : '';
+                let familyHeroHTML = family.familyPhoto ? `<img src="${family.familyPhoto}" class="family-hero-photo" alt="Family Photo">` : '';
 
                 let mList = Array.isArray(family.members) ? family.members : [];
                 if (typeof family.members === 'string') {
@@ -1254,10 +1275,12 @@
 
                     return `
                         <div class="visual-member-card">
-                            <img src="${avatarSrc}" class="member-avatar" alt="Avatar">
+                            <img src="${avatarSrc}" class="member-avatar" alt="Member Photo">
                             <div class="member-details">
                                 <p class="member-name-heading">${m.name}</p>
-                                <span style="font-size:0.8rem; color:#555;">Age: <b>${liveAge}</b> | Vocation: <b>${m.work || '-'}</b></span>
+                                <span style="font-size:0.8rem; color:#333;">
+                                    <b>Age:</b> ${liveAge} | <b>Vocation:</b> ${m.work || '-'} | 📞 <b>Phone:</b> ${m.phone || '-'}
+                                </span>
                                 <div class="sacramental-grid">
                                     <div class="sacrament-item">🎂 <b>DOB:</b> ${m.dob || '-'}</div>
                                     <div class="sacrament-item">🕊️ <b>Bap:</b> ${m.bap || '-'} ${m.bapPlace ? `(${m.bapPlace})` : ''}</div>
@@ -1309,7 +1332,9 @@
                         <img src="${avatarSrc}" class="member-avatar" alt="Avatar">
                         <div class="member-details">
                             <p class="member-name-heading">${m.name}</p>
-                            <span style="font-size:0.8rem; color:#555;">Age: <b>${liveAge}</b> | Vocation: <b>${m.work || '-'}</b></span>
+                            <span style="font-size:0.8rem; color:#555;">
+                                Age: <b>${liveAge}</b> | Vocation: <b>${m.work || '-'}</b> | 📞 Phone: <b>${m.phone || '-'}</b>
+                            </span>
                             <div class="sacramental-grid">
                                 <div class="sacrament-item">🎂 <b>DOB:</b> ${m.dob || '-'}</div>
                                 <div class="sacrament-item">🕊️ <b>Bap:</b> ${m.bap || '-'} ${m.bapPlace ? `(${m.bapPlace})` : ''}</div>
@@ -1555,7 +1580,7 @@
                 <div class="member-row">
                     <div>
                         <b>👤 ${m.name}</b> (${m.work || 'No Work Info'}) <br>
-                        <span style="font-size:0.75rem; color:#666;">Age: ${displayAge} | Phone: ${m.phone || 'N/A'}</span>
+                        <span style="font-size:0.75rem; color:#666;">Age: ${displayAge} | Phone: <b>${m.phone || 'N/A'}</b></span>
                     </div>
                     <div style="display:flex; gap:5px;">
                         <button style="width:auto; padding:4px 8px; font-size:0.75rem; margin:0; background:#3e517a;" onclick="editMember(${idx})">✏️ Edit</button>

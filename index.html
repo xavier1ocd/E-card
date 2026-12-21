@@ -404,9 +404,9 @@ button:hover { opacity: 0.94; }
     </div>
 
     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px;">
-      <button type="button" style="background: #e67e22; padding: 12px; margin: 0;" onclick="exportOfflineDataFile()">📤 Export Backup File</button>
-      <button type="button" style="background: #8e44ad; padding: 12px; margin: 0;" onclick="document.getElementById('importFileInput').click()">📥 Import Backup File</button>
-      <input type="file" id="importFileInput" class="hidden" accept=".json" onchange="importOfflineDataFile(event)">
+      <button type="button" style="background: #e67e22; padding: 12px; margin: 0;" onclick="exportOfflineDataFile()">📤 Export Backup (.json)</button>
+      <button type="button" style="background: #8e44ad; padding: 12px; margin: 0;" onclick="document.getElementById('importFileInput').click()">📥 Import Backup (.json)</button>
+      <input type="file" id="importFileInput" class="hidden" accept=".json,application/json" onchange="importOfflineDataFile(event)">
     </div>
     <button type="button" style="background: #2d2d2d; margin-top: 8px;" onclick="location.reload()">🚪 Secure Exit Dashboard</button>
   </div>
@@ -518,7 +518,6 @@ async function fetchCloudDataOnLoad() {
         }
       });
 
-      // Remove local records that were explicitly deleted on the cloud if cloud is newer
       Object.keys(merged).forEach(key => {
         if (merged[key] && merged[key]._deleted && !cloudKeys.has(key)) {
           delete merged[key];
@@ -691,7 +690,15 @@ function collectFamilyFormData() {
   }
   const newKey = 'church_family_' + serialNo;
   if (!currentEditingKey && masterDatabaseFile[newKey] && !masterDatabaseFile[newKey]._deleted) {
-    alert('இந்த Family Card Number ஏற்கனவே உள்ளது. Search / List மூலம் திறக்கவும்.');
+    const existingRec = masterDatabaseFile[newKey];
+    const hasContent = Boolean(existingRec.anbiyam || existingRec.address || normalizeMembers(existingRec).length);
+    if (hasContent) {
+      alert('இந்த Family Card Number ஏற்கனவே உள்ளது. Search / List மூலம் திறக்கவும்.');
+      return null;
+    }
+    if (confirm('இந்த எண்ணில் காலியான பதிவு உள்ளது. அதைத் திறந்து தொடரவா?')) {
+      loadFamilyIntoWorkspace(newKey, true);
+    }
     return null;
   }
   const photoUrlInput = document.getElementById('familyHeroPhotoUrl').value.trim();
@@ -1096,13 +1103,44 @@ function exportSingleFamilyPDF(key) {
 }
 
 function exportOfflineDataFile() {
-  const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(masterDatabaseFile));
+  const fileName = `Parish_Registry_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+  const jsonText = JSON.stringify(masterDatabaseFile, null, 2);
+  const blob = new Blob([jsonText], { type: 'application/json;charset=utf-8' });
+
+  // Mobile Share API fallback when direct download is restricted
+  if (navigator.canShare && typeof File !== 'undefined') {
+    try {
+      const shareFile = new File([blob], fileName, { type: 'application/json' });
+      if (navigator.canShare({ files: [shareFile] })) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => {
+          a.remove();
+          URL.revokeObjectURL(url);
+        }, 1500);
+        return;
+      }
+    } catch (e) {
+      // Fallback below
+    }
+  }
+
+  const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
-  a.href = dataStr;
-  a.download = `Parish_Registry_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+  a.href = url;
+  a.download = fileName;
+  a.style.display = 'none';
   document.body.appendChild(a);
   a.click();
-  a.remove();
+  setTimeout(() => {
+    a.remove();
+    URL.revokeObjectURL(url);
+  }, 1500);
 }
 
 function importOfflineDataFile(event) {
@@ -1111,19 +1149,23 @@ function importOfflineDataFile(event) {
   const reader = new FileReader();
   reader.onload = function(e) {
     try {
-      const imported = JSON.parse(e.target.result);
+      const raw = String(e.target.result || '').replace(/^\uFEFF/, '').trim();
+      const imported = JSON.parse(raw);
+      if (!imported || typeof imported !== 'object' || Array.isArray(imported)) {
+        throw new Error('Invalid structure');
+      }
       masterDatabaseFile = { ...masterDatabaseFile, ...imported };
       saveLocalDatabase();
       updateParishDashboardCounters();
       renderWorkflowRecords(currentWorkflowFilter);
-      alert("🎉 Import Successful!");
+      alert("🎉 Import Successful! (.json)");
     } catch (err) {
-      alert("⚠️ Invalid JSON file.");
+      alert("⚠️ Invalid JSON file. சரியான .json backup ஃபைலைத் தேர்ந்தெடுக்கவும்.");
     } finally {
       event.target.value = '';
     }
   };
-  reader.readAsText(file);
+  reader.readAsText(file, 'utf-8');
 }
 
 function generateVisualDisplayBox(family, elementId, key) {
@@ -1406,4 +1448,3 @@ document.getElementById('fNo').addEventListener('keyup', function() {
 </script>
 </body>
 </html>
-

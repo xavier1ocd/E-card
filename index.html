@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Our Lady of Mount Carmel Church Registry</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root {
   --primary-velvet: #721c24;
@@ -175,49 +176,45 @@ button:hover { transform: translateY(-1px); box-shadow: 0 6px 14px rgba(15, 23, 
 </head>
 <body>
 <div class="container">
-  <!-- LOGIN SCREEN -->
+  <!-- SUPABASE LOGIN SCREEN -->
   <div id="loginScreen">
     <div class="church-banner-fallback">
       <span class="cross-icon">✝</span>
       <h1>Our Lady of Mount Carmel</h1>
-      <p class="sub-header">Parish Registry Application • Full HD Cloud & Voice Edition</p>
+      <p class="sub-header">Parish Registry Application • Supabase Cloud Edition</p>
     </div>
     <div class="panel-box" style="border-top-color: #0284c7; background: linear-gradient(135deg, #f0f9ff 0%, #eef2ff 100%); text-align: left; padding: 15px;">
-      <p style="margin: 0; font-size: 0.88rem; color: #0f172a; font-weight: 800;">💾 App Storage Status:</p>
-      <p id="storageStatusText" style="margin: 4px 0 0 0; font-size: 0.82rem; color: #334155;">Initializing Application Memory...</p>
+      <p style="margin: 0; font-size: 0.88rem; color: #0f172a; font-weight: 800;">☁️ Cloud & Storage Status:</p>
+      <p id="storageStatusText" style="margin: 4px 0 0 0; font-size: 0.82rem; color: #334155;">Supabase Auth தயாராக உள்ளது. Login செய்யவும்.</p>
     </div>
     <div class="panel-box">
-      <h2>⛪ Clergy Administration</h2>
+      <h2>🔐 Authorized Registry Login</h2>
       <div class="form-group">
-        <label>Master Security Passphrase</label>
+        <label>Email Address</label>
+        <input type="email" id="authEmail" placeholder="e.g. xavierlocd@gmail.com">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
         <div class="password-wrapper">
-          <input type="password" id="adminSecretPass" placeholder="Enter Secure Clergy Key...">
-          <span class="toggle-password" onclick="togglePasswordVisibility('adminSecretPass')">👁️</span>
+          <input type="password" id="authPassword" placeholder="Enter Supabase Password..." onkeydown="if(event.key==='Enter') handleSupabaseLogin()">
+          <span class="toggle-password" onclick="togglePasswordVisibility('authPassword')">👁️</span>
         </div>
       </div>
-      <button type="button" onclick="handleAdminAuthentication()">Authenticate Access</button>
-    </div>
-    <div class="panel-box member-box">
-      <h2>👨‍👩‍👧‍👦 Parishioner Access Portal</h2>
-      <div class="form-group"><label>Family Card ID</label><input type="text" id="famUid" placeholder="e.g. MC 107"></div>
-      <div class="form-group">
-        <label>Assigned Password</label>
-        <div class="password-wrapper">
-          <input type="password" id="famPwd" placeholder="e.g. Carmel">
-          <span class="toggle-password" onclick="togglePasswordVisibility('famPwd')">👁️</span>
-        </div>
-      </div>
-      <button type="button" style="background: linear-gradient(135deg, #1d4ed8, #0284c7);" onclick="handleFamilyLogin()">Access Family Record</button>
+      <button type="button" id="loginBtn" onclick="handleSupabaseLogin()">Sign In to Registry</button>
     </div>
   </div>
 
-  <!-- ADMIN HUB -->
+  <!-- ADMIN / REGISTRY HUB -->
   <div id="adminDashboard" class="hidden">
     <div style="border-bottom: 3px solid var(--gold-accent); padding-bottom: 10px; margin-bottom: 16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-      <h2 style="margin: 0; font-size:1.25rem;">⚡ Clergy Administration Hub</h2>
+      <div>
+        <h2 style="margin: 0; font-size:1.25rem;">⚡ Clergy Administration Hub</h2>
+        <div id="signedInUserLabel" style="font-size:0.78rem; color:#475569; margin-top:2px;"></div>
+      </div>
       <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
         <span id="activeWorkspaceBadge" class="status-pill status-draft">NEW ENTRY</span>
         <button type="button" style="width:auto; padding:7px 14px; margin:0; background:linear-gradient(135deg,#0284c7,#2563eb); font-size:0.84rem;" onclick="fetchCloudDataOnLoad()">🔄 Sync Now</button>
+        <button type="button" style="width:auto; padding:7px 14px; margin:0; background:linear-gradient(135deg,#0f172a,#334155); font-size:0.84rem;" onclick="handleSupabaseLogout()">🚪 Logout</button>
       </div>
     </div>
 
@@ -269,8 +266,8 @@ button:hover { transform: translateY(-1px); box-shadow: 0 6px 14px rgba(15, 23, 
     <div class="panel-box workflow-box">
       <h2>🗂️ Family Drafts, Final Submissions & PDF Center</h2>
       <p class="workflow-note">
-        <b>Draft:</b> படங்கள், உறுப்பினர்கள், GPS அனைத்தும் Cloud-இலும் Local-இலும் சேமிக்கப்படும்; எப்போது வேண்டுமானாலும் திருத்தலாம்.<br>
-        <b>Final:</b> உறுதிப்படுத்தப்பட்ட பதிவு. இதில் மாற்றம் தேவைப்பட்டால் Admin <b>Reopen as Draft</b> செய்து திருத்தி மீண்டும் Final செய்யலாம்.
+        <b>Draft:</b> படங்கள் (<code>photos</code> bucket), உறுப்பினர்கள், GPS அனைத்தும் Supabase Cloud-இலும் Local cache-இலும் சேமிக்கப்படும்.<br>
+        <b>Final:</b> உறுதிப்படுத்தப்பட்ட பதிவு. மாற்றம் தேவைப்பட்டால் <b>Reopen as Draft</b> செய்து திருத்தி மீண்டும் Final செய்யலாம்.
       </p>
       <div class="inline-actions" style="margin-bottom:10px;">
         <button type="button" style="background:#334155;" onclick="renderWorkflowRecords()">All</button>
@@ -339,17 +336,17 @@ button:hover { transform: translateY(-1px); box-shadow: 0 6px 14px rgba(15, 23, 
     <!-- 1. FAMILY DETAILS -->
     <h3 class="section-title">🏡 Family Basic Details</h3>
     <div class="form-group">
-      <label>🖼️ Family Photo (Auto-Compressed on Upload or Paste URL)</label>
+      <label>🖼️ Family Photo (Auto-Compressed & Uploaded to Private Storage)</label>
       <input type="file" id="familyHeroPhotoInput" accept="image/*" onchange="previewFamilyImage(this)">
-      <input type="text" id="familyHeroPhotoUrl" placeholder="Or paste image web link..." style="margin-top: 5px;" onchange="previewFamilyUrlImage(this.value)">
+      <input type="text" id="familyHeroPhotoUrl" placeholder="Or paste image web link / storage path..." style="margin-top: 5px;" onchange="previewFamilyUrlImage(this.value)">
       <img id="familyHeroPhotoPreview" class="family-img-preview" alt="Family Portrait Preview">
     </div>
 
     <div class="form-row">
       <div class="form-group"><label>Family Card Number</label><input type="text" id="fNo" placeholder="e.g. 107"></div>
-      <div class="form-group"><label>Family User Login ID</label><input type="text" id="famLoginId" placeholder="e.g. MC 107"></div>
+      <div class="form-group"><label>Family Reference ID</label><input type="text" id="famLoginId" placeholder="e.g. MC 107"></div>
       <div class="form-group">
-        <label>Family Login Password</label>
+        <label>Family Reference Note / Code</label>
         <div class="password-wrapper">
           <input type="password" id="famPassword" value="Carmel">
           <span class="toggle-password" onclick="togglePasswordVisibility('famPassword')">👁️</span>
@@ -379,9 +376,9 @@ button:hover { transform: translateY(-1px); box-shadow: 0 6px 14px rgba(15, 23, 
     <div id="memberForm" class="hidden" style="margin-top:15px; border: 2px solid var(--gold-accent); padding: 15px; border-radius: 12px; background: #fffdf9;">
       <h4 id="memberFormTitle" style="margin: 0 0 12px 0; color: var(--primary-velvet); font-weight: 800;">👤 Individual Member Profile</h4>
       <div class="form-group">
-        <label>🖼️ Profile Photo (Auto-Compressed on Upload or Paste Link)</label>
+        <label>🖼️ Profile Photo (Auto-Compressed & Uploaded to Private Storage)</label>
         <input type="file" id="memberPhotoInput" accept="image/*" onchange="previewImage(this, 'memberPhotoPreview')">
-        <input type="text" id="memberPhotoUrl" placeholder="Or paste photo web link..." style="margin-top: 5px;" onchange="previewUrlImage(this.value, 'memberPhotoPreview')">
+        <input type="text" id="memberPhotoUrl" placeholder="Or paste photo web link / storage path..." style="margin-top: 5px;" onchange="previewUrlImage(this.value, 'memberPhotoPreview')">
         <img id="memberPhotoPreview" class="img-preview" alt="Preview">
       </div>
       <div class="form-row">
@@ -441,23 +438,17 @@ button:hover { transform: translateY(-1px); box-shadow: 0 6px 14px rgba(15, 23, 
       <button type="button" style="background: linear-gradient(135deg,#7c3aed,#9333ea); padding: 12px; margin: 0;" onclick="document.getElementById('importFileInput').click()">📥 Import Backup (.json)</button>
       <input type="file" id="importFileInput" class="hidden" accept=".json,application/json" onchange="importOfflineDataFile(event)">
     </div>
-    <button type="button" style="background: linear-gradient(135deg,#0f172a,#334155); margin-top: 8px;" onclick="location.reload()">🚪 Secure Exit Dashboard</button>
-  </div>
-
-  <!-- PARISHIONER VIEW -->
-  <div id="familyView" class="hidden">
-    <div class="church-banner-fallback">
-      <span class="cross-icon">✝</span>
-      <h1 id="vTitle">Parish Record Card</h1>
-    </div>
-    <div id="vCardOutputZone"></div>
-    <button type="button" style="background: #0f172a; margin-top: 20px;" onclick="location.reload()">🚪 Close Registry Viewer</button>
   </div>
 </div>
 
 <script>
-const CLOUD_API_GATEWAY_URL = "https://script.google.com/macros/s/AKfycbyD0El2Hgn6QuN1M4kQOivGYUNy6tlf0-KScD1KEa0SOPsRIYeyeQ5B4UAprQq5a16NBg/exec";
-const STORAGE_KEY = 'OLMC_Parish_Local_Database';
+const SUPABASE_URL = "https://umaiiyvdnxbmvzygilbr.supabase.co";
+const SUPABASE_ANON_KEY = "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_51CQacx3fIKqdrr0nN4OJQ_q3hXz9n4";
+const RECORDS_TABLE = "records";
+const PHOTOS_BUCKET = "photos";
+const STORAGE_KEY = "OLMC_Parish_Local_Database";
+
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 const TAMIL_NAME_ALIASES = {
   'சேவியர்': ['xavier', 'savier', 'fr xavier'],
@@ -476,13 +467,17 @@ const TAMIL_NAME_ALIASES = {
 };
 
 let masterDatabaseFile = {};
+let signedUrlCache = {};
 let tempFamily = { members: [] };
-let temporaryMemberPhotoBase64 = "";
-let temporaryFamilyPhotoBase64 = "";
+let temporaryMemberPhotoPath = "";
+let temporaryMemberPhotoPreviewData = "";
+let temporaryFamilyPhotoPath = "";
+let temporaryFamilyPhotoPreviewData = "";
 let editingMemberIndex = -1;
 let currentEditingKey = null;
 let currentRecordStatus = "new";
 let currentWorkflowFilter = null;
+let currentSessionUser = null;
 
 function escapeHtml(value) {
   return String(value == null ? '' : value).replace(/[&<>"']/g, ch => ({
@@ -516,82 +511,183 @@ function parseDateParts(dateStr) {
 }
 
 function saveLocalDatabase() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(masterDatabaseFile));
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(masterDatabaseFile));
+  } catch (e) {
+    console.warn('Local cache quota exceeded:', e);
+  }
 }
 
-function syncFamilyToCloud(payload) {
-  if (!CLOUD_API_GATEWAY_URL) return;
-  fetch(CLOUD_API_GATEWAY_URL, {
-    method: 'POST',
-    mode: 'no-cors',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload)
-  }).catch(err => console.error('Cloud Sync Error:', err));
+function isStoragePath(val) {
+  return typeof val === 'string' && val.trim() !== '' &&
+    !val.startsWith('data:') && !val.startsWith('http://') && !val.startsWith('https://');
 }
 
-window.addEventListener('DOMContentLoaded', () => {
+async function resolvePhotoUrl(value) {
+  if (!value) return '';
+  if (!isStoragePath(value)) return value;
+  if (signedUrlCache[value] && signedUrlCache[value].expiresAt > Date.now()) {
+    return signedUrlCache[value].url;
+  }
+  const { data, error } = await sb.storage.from(PHOTOS_BUCKET).createSignedUrl(value, 3600);
+  if (error || !data?.signedUrl) return '';
+  signedUrlCache[value] = { url: data.signedUrl, expiresAt: Date.now() + 3300 * 1000 };
+  return data.signedUrl;
+}
+
+function dataUrlToBlob(dataUrl) {
+  const [meta, b64] = dataUrl.split(',');
+  const mime = (meta.match(/data:(.*?);base64/) || [])[1] || 'image/jpeg';
+  const binary = atob(b64);
+  const len = binary.length;
+  const bytes = new Uint8Array(len);
+  for (let i = 0; i < len; i++) bytes[i] = binary.charCodeAt(i);
+  return new Blob([bytes], { type: mime });
+}
+
+async function uploadCompressedPhotoToBucket(dataUrl, objectPath) {
+  if (!dataUrl || !dataUrl.startsWith('data:')) return dataUrl || '';
+  const blob = dataUrlToBlob(dataUrl);
+  const { error } = await sb.storage
+    .from(PHOTOS_BUCKET)
+    .upload(objectPath, blob, { contentType: 'image/jpeg', upsert: true });
+  if (error) throw error;
+  delete signedUrlCache[objectPath];
+  return objectPath;
+}
+
+// --- SUPABASE AUTH ---
+async function handleSupabaseLogin() {
+  const email = document.getElementById('authEmail').value.trim();
+  const password = document.getElementById('authPassword').value;
+  if (!email || !password) return alert('Email மற்றும் Password உள்ளிடவும்.');
+
+  const btn = document.getElementById('loginBtn');
+  btn.disabled = true;
+  btn.innerText = 'Signing in...';
+
+  const { data, error } = await sb.auth.signInWithPassword({ email, password });
+  btn.disabled = false;
+  btn.innerText = 'Sign In to Registry';
+
+  if (error) {
+    alert('Login தோல்வி: ' + error.message);
+    return;
+  }
+  await enterDashboard(data.session.user);
+}
+
+async function handleSupabaseLogout() {
+  await sb.auth.signOut();
+  currentSessionUser = null;
+  document.getElementById('adminDashboard').classList.add('hidden');
+  document.getElementById('loginScreen').classList.remove('hidden');
+  document.getElementById('authPassword').value = '';
+}
+
+async function enterDashboard(user) {
+  currentSessionUser = user;
+  document.getElementById('loginScreen').classList.add('hidden');
+  document.getElementById('adminDashboard').classList.remove('hidden');
+  document.getElementById('signedInUserLabel').innerText = `Signed in as: ${user.email}`;
+  updateParishDashboardCounters();
+  renderWorkflowRecords();
+  updateWorkspaceBadge();
+  await fetchCloudDataOnLoad();
+}
+
+window.addEventListener('DOMContentLoaded', async () => {
   const localData = localStorage.getItem(STORAGE_KEY);
   if (localData) {
     try {
       masterDatabaseFile = JSON.parse(localData) || {};
-      updateParishDashboardCounters();
     } catch (e) {
       masterDatabaseFile = {};
     }
   }
-  fetchCloudDataOnLoad();
+
+  const { data: { session } } = await sb.auth.getSession();
+  if (session?.user) {
+    await enterDashboard(session.user);
+  }
+
+  sb.auth.onAuthStateChange((_event, newSession) => {
+    if (!newSession?.user && currentSessionUser) {
+      currentSessionUser = null;
+      document.getElementById('adminDashboard').classList.add('hidden');
+      document.getElementById('loginScreen').classList.remove('hidden');
+    }
+  });
 });
 
+// --- CLOUD SYNC (records table) ---
 async function fetchCloudDataOnLoad() {
   const statusText = document.getElementById('storageStatusText');
   if (statusText) {
-    statusText.innerText = "⏳ Cloud-லிருந்து தரவுகள் புதுப்பிக்கப்படுகின்றன...";
+    statusText.innerText = "⏳ Supabase-லிருந்து தரவுகள் புதுப்பிக்கப்படுகின்றன...";
     statusText.style.color = "#d97706";
   }
-  try {
-    const response = await fetch(CLOUD_API_GATEWAY_URL);
-    const cloudData = await response.json();
-    if (Array.isArray(cloudData)) {
-      const merged = { ...masterDatabaseFile };
-      const cloudKeys = new Set();
+  if (!currentSessionUser) return;
 
-      cloudData.forEach(family => {
-        if (!family || !family.fNo) return;
-        const key = 'church_family_' + String(family.fNo).trim();
-        cloudKeys.add(key);
-        const localFamily = merged[key];
-        const cloudTime = Date.parse(family.updatedAt || family.createdAt || 0) || 0;
-        const localTime = Date.parse((localFamily && (localFamily.updatedAt || localFamily.createdAt)) || 0) || 0;
-        if (!localFamily || localFamily._deleted || cloudTime >= localTime) {
-          merged[key] = { ...localFamily, ...family, _deleted: false, members: normalizeMembers(family) };
-        }
-      });
+  const { data, error } = await sb
+    .from(RECORDS_TABLE)
+    .select('id, card_no, status, data, updated_at')
+    .order('updated_at', { ascending: false });
 
-      Object.keys(merged).forEach(key => {
-        if (merged[key] && merged[key]._deleted && !cloudKeys.has(key)) {
-          delete merged[key];
-        }
-      });
-
-      masterDatabaseFile = merged;
-      saveLocalDatabase();
-      updateParishDashboardCounters();
-      renderWorkflowRecords(currentWorkflowFilter);
-      if (statusText) {
-        const activeCount = Object.values(masterDatabaseFile).filter(f => f && !f._deleted).length;
-        statusText.innerText = `✅ Cloud தரவுகள் புதுப்பிக்கப்பட்டன! (${activeCount} பதிவுகள்)`;
-        statusText.style.color = "#16a34a";
-      }
-    }
-  } catch (error) {
+  if (error) {
     if (statusText) {
-      const activeCount = Object.values(masterDatabaseFile).filter(f => f && !f._deleted).length;
-      statusText.innerText = `✅ Local Memory-இல் ${activeCount} பதிவுகள் உள்ளன.`;
-      statusText.style.color = "#334155";
+      statusText.innerText = `⚠️ Cloud sync error: ${error.message}`;
+      statusText.style.color = "#dc2626";
     }
+    return;
+  }
+
+  const nextDb = {};
+  (data || []).forEach(row => {
+    const fam = (row.data && typeof row.data === 'object') ? { ...row.data } : {};
+    const fNo = String(fam.fNo || row.card_no || '').trim();
+    if (!fNo) return;
+    fam.fNo = fNo;
+    fam.status = row.status === 'draft' ? 'draft' : 'final';
+    fam.updatedAt = row.updated_at || fam.updatedAt || new Date().toISOString();
+    fam.members = normalizeMembers(fam);
+    nextDb['church_family_' + fNo] = fam;
+  });
+
+  masterDatabaseFile = nextDb;
+  saveLocalDatabase();
+  updateParishDashboardCounters();
+  renderWorkflowRecords(currentWorkflowFilter);
+
+  if (statusText) {
+    const count = Object.keys(masterDatabaseFile).length;
+    statusText.innerText = `✅ Supabase Cloud புதுப்பிக்கப்பட்டது (${count} பதிவுகள்).`;
+    statusText.style.color = "#16a34a";
   }
 }
 
+async function upsertRecordToSupabase(familyObject, status) {
+  const payload = {
+    card_no: String(familyObject.fNo).trim(),
+    status: status === 'draft' ? 'draft' : 'final',
+    data: familyObject,
+    updated_at: familyObject.updatedAt || new Date().toISOString()
+  };
+  const { error } = await sb
+    .from(RECORDS_TABLE)
+    .upsert(payload, { onConflict: 'card_no' });
+  if (error) throw error;
+}
+
+async function deleteRecordFromSupabase(cardNo) {
+  const { error } = await sb
+    .from(RECORDS_TABLE)
+    .delete()
+    .eq('card_no', String(cardNo).trim());
+  if (error) throw error;
+}
+
+// --- IMAGE COMPRESSION & PREVIEW ---
 function compressImageFile(file, maxWidth, quality, callback) {
   const reader = new FileReader();
   reader.onload = function(e) {
@@ -614,40 +710,47 @@ function previewFamilyImage(uploader) {
   const file = uploader.files && uploader.files[0];
   if (!file) return;
   compressImageFile(file, 900, 0.72, dataUrl => {
-    temporaryFamilyPhotoBase64 = dataUrl;
+    temporaryFamilyPhotoPreviewData = dataUrl;
+    temporaryFamilyPhotoPath = "";
     const prev = document.getElementById('familyHeroPhotoPreview');
     prev.src = dataUrl;
     prev.style.display = 'block';
   });
 }
 
-function previewFamilyUrlImage(url) {
+async function previewFamilyUrlImage(url) {
   const prev = document.getElementById('familyHeroPhotoPreview');
-  if (url.trim()) {
-    prev.src = url.trim();
-    prev.style.display = 'block';
-  }
+  const trimmed = (url || '').trim();
+  if (!trimmed) return;
+  temporaryFamilyPhotoPreviewData = "";
+  temporaryFamilyPhotoPath = trimmed;
+  prev.src = await resolvePhotoUrl(trimmed);
+  prev.style.display = 'block';
 }
 
 function previewImage(uploader, targetId) {
   const file = uploader.files && uploader.files[0];
   if (!file) return;
   compressImageFile(file, 450, 0.72, dataUrl => {
-    temporaryMemberPhotoBase64 = dataUrl;
+    temporaryMemberPhotoPreviewData = dataUrl;
+    temporaryMemberPhotoPath = "";
     const prev = document.getElementById(targetId);
     prev.src = dataUrl;
     prev.style.display = 'block';
   });
 }
 
-function previewUrlImage(url, targetId) {
+async function previewUrlImage(url, targetId) {
   const prev = document.getElementById(targetId);
-  if (url.trim()) {
-    prev.src = url.trim();
-    prev.style.display = 'block';
-  }
+  const trimmed = (url || '').trim();
+  if (!trimmed) return;
+  temporaryMemberPhotoPreviewData = "";
+  temporaryMemberPhotoPath = trimmed;
+  prev.src = await resolvePhotoUrl(trimmed);
+  prev.style.display = 'block';
 }
 
+// --- GPS & AGE ---
 function getCurrentGPSLocation() {
   const statusText = document.getElementById('gpsStatus');
   const inputField = document.getElementById('houseLocationUrl');
@@ -729,7 +832,7 @@ function updateParishDashboardCounters() {
   document.getElementById('finalFamiliesCount').innerText = finalCount;
 }
 
-function collectFamilyFormData() {
+async function collectFamilyFormData() {
   const serialNo = document.getElementById('fNo').value.trim();
   if (!serialNo) { alert('Family Card Number அவசியம்.'); return null; }
   const existing = currentEditingKey && masterDatabaseFile[currentEditingKey] ? masterDatabaseFile[currentEditingKey] : {};
@@ -746,12 +849,32 @@ function collectFamilyFormData() {
       return null;
     }
     if (confirm('இந்த எண்ணில் காலியான பதிவு உள்ளது. அதைத் திறந்து தொடரவா?')) {
-      loadFamilyIntoWorkspace(newKey, true);
+      await loadFamilyIntoWorkspace(newKey, true);
     }
     return null;
   }
-  const photoUrlInput = document.getElementById('familyHeroPhotoUrl').value.trim();
-  const familyPhoto = photoUrlInput || temporaryFamilyPhotoBase64 || existing.familyPhoto || '';
+
+  let familyPhoto = document.getElementById('familyHeroPhotoUrl').value.trim() || temporaryFamilyPhotoPath || existing.familyPhoto || '';
+  if (temporaryFamilyPhotoPreviewData) {
+    familyPhoto = await uploadCompressedPhotoToBucket(
+      temporaryFamilyPhotoPreviewData,
+      `families/card_${serialNo}_hero.jpg`
+    );
+  }
+
+  const members = [];
+  const rawMembers = JSON.parse(JSON.stringify(tempFamily.members || []));
+  for (let i = 0; i < rawMembers.length; i++) {
+    const m = rawMembers[i];
+    if (m.photo && m.photo.startsWith('data:')) {
+      m.photo = await uploadCompressedPhotoToBucket(
+        m.photo,
+        `members/card_${serialNo}_member_${i}_${Date.now()}.jpg`
+      );
+    }
+    members.push(m);
+  }
+
   return {
     ...existing,
     fNo: serialNo,
@@ -761,73 +884,82 @@ function collectFamilyFormData() {
     address: document.getElementById('address').value.trim(),
     locationUrl: document.getElementById('houseLocationUrl').value.trim(),
     familyPhoto,
-    members: JSON.parse(JSON.stringify(tempFamily.members || []))
+    members
   };
 }
 
-function persistFamilyRecord(familyObject, status, syncCloud) {
+async function persistFamilyRecord(familyObject, status) {
   const key = 'church_family_' + familyObject.fNo;
   const now = new Date().toISOString();
   familyObject.status = status;
   familyObject.updatedAt = now;
   if (!familyObject.createdAt) familyObject.createdAt = now;
   delete familyObject._deleted;
+
+  await upsertRecordToSupabase(familyObject, status);
+
   masterDatabaseFile[key] = familyObject;
-  try {
-    saveLocalDatabase();
-  } catch (e) {
-    alert('⚠️ Storage நிறைந்துவிட்டது. படங்களின் அளவைக் குறைக்கவும் அல்லது Backup Export செய்யவும்.');
-    return null;
-  }
-  if (syncCloud) syncFamilyToCloud(familyObject);
+  saveLocalDatabase();
   updateParishDashboardCounters();
   renderWorkflowRecords(currentWorkflowFilter);
   return key;
 }
 
-function saveFamilyAsDraft() {
+async function saveFamilyAsDraft() {
   if (currentRecordStatus === 'final') {
-    return alert('Final பதிவை நேரடியாக Draft-ஆகச் சேமிக்க முடியாது. முதலில் Admin மூலம் Reopen as Draft செய்யவும்.');
+    return alert('Final பதிவை நேரடியாக Draft-ஆகச் சேமிக்க முடியாது. முதலில் Reopen as Draft செய்யவும்.');
   }
-  const familyObject = collectFamilyFormData();
-  if (!familyObject) return;
-  const key = persistFamilyRecord(familyObject, 'draft', true);
-  if (!key) return;
-  currentEditingKey = key;
-  currentRecordStatus = 'draft';
-  updateWorkspaceBadge();
-  generateVisualDisplayBox(masterDatabaseFile[key], 'activeCardDisplayZone', key);
-  showFamilySaveFeedback(`✅ Draft சேமிக்கப்பட்டது & Cloud-க்கு அனுப்பப்பட்டது (Card #${escapeHtml(familyObject.fNo)}, படங்கள் & ${familyObject.members.length} உறுப்பினர்கள் உட்பட).`);
-  alert(`✅ Draft சேமிக்கப்பட்டது! Card #${familyObject.fNo}`);
+  try {
+    const familyObject = await collectFamilyFormData();
+    if (!familyObject) return;
+    const key = await persistFamilyRecord(familyObject, 'draft');
+    currentEditingKey = key;
+    currentRecordStatus = 'draft';
+    temporaryFamilyPhotoPreviewData = "";
+    temporaryFamilyPhotoPath = familyObject.familyPhoto || "";
+    updateWorkspaceBadge();
+    await generateVisualDisplayBox(masterDatabaseFile[key], 'activeCardDisplayZone', key);
+    showFamilySaveFeedback(`✅ Draft Supabase-இல் சேமிக்கப்பட்டது (Card #${escapeHtml(familyObject.fNo)}, ${familyObject.members.length} உறுப்பினர்கள்).`);
+    alert(`✅ Draft சேமிக்கப்பட்டது! Card #${familyObject.fNo}`);
+  } catch (err) {
+    alert('❌ Draft சேமிப்பதில் பிழை: ' + err.message);
+  }
 }
 
-function submitFamilyAsFinal() {
-  const familyObject = collectFamilyFormData();
-  if (!familyObject) return;
-  if (!confirm('இந்தக் குடும்பப் பதிவை Final Submission ஆக உறுதிப்படுத்தவா?')) return;
-  const key = persistFamilyRecord(familyObject, 'final', true);
-  if (!key) return;
-  currentEditingKey = key;
-  currentRecordStatus = 'final';
-  updateWorkspaceBadge();
-  generateVisualDisplayBox(masterDatabaseFile[key], 'activeCardDisplayZone', key);
-  alert('🔒 Final Submission முடிந்தது மற்றும் Cloud-க்கு அனுப்பப்பட்டது.');
-  resetForm();
+async function submitFamilyAsFinal() {
+  try {
+    const familyObject = await collectFamilyFormData();
+    if (!familyObject) return;
+    if (!confirm('இந்தக் குடும்பப் பதிவை Final Submission ஆக உறுதிப்படுத்தவா?')) return;
+    const key = await persistFamilyRecord(familyObject, 'final');
+    currentEditingKey = key;
+    currentRecordStatus = 'final';
+    updateWorkspaceBadge();
+    await generateVisualDisplayBox(masterDatabaseFile[key], 'activeCardDisplayZone', key);
+    alert('🔒 Final Submission Supabase-இல் சேமிக்கப்பட்டது.');
+    resetForm();
+  } catch (err) {
+    alert('❌ Final Submission பிழை: ' + err.message);
+  }
 }
 
-function reopenFinalAsDraft(key) {
+async function reopenFinalAsDraft(key) {
   const family = masterDatabaseFile[key];
   if (!family || getFamilyStatus(family) !== 'final') return;
   if (!confirm(`Family Card #${family.fNo} பதிவை மீண்டும் Draft-க்கு மாற்றவா?`)) return;
-  family.status = 'draft';
-  family.updatedAt = new Date().toISOString();
-  masterDatabaseFile[key] = family;
-  saveLocalDatabase();
-  syncFamilyToCloud(family);
-  updateParishDashboardCounters();
-  renderWorkflowRecords(currentWorkflowFilter);
-  loadFamilyIntoWorkspace(key, true);
-  alert('↩ பதிவு Draft-க்கு மாற்றப்பட்டது. இப்போது திருத்தி மீண்டும் Final Submission செய்யலாம்.');
+  try {
+    family.status = 'draft';
+    family.updatedAt = new Date().toISOString();
+    await upsertRecordToSupabase(family, 'draft');
+    masterDatabaseFile[key] = family;
+    saveLocalDatabase();
+    updateParishDashboardCounters();
+    renderWorkflowRecords(currentWorkflowFilter);
+    await loadFamilyIntoWorkspace(key, true);
+    alert('↩ பதிவு Draft-க்கு மாற்றப்பட்டது.');
+  } catch (err) {
+    alert('❌ மாற்ற முடியவில்லை: ' + err.message);
+  }
 }
 
 function renderWorkflowRecords(statusFilter) {
@@ -857,6 +989,7 @@ function renderWorkflowRecords(statusFilter) {
     </div>`;
   }).join('');
 }
+
 function showFamilyRecordsByStatus(status) { renderWorkflowRecords(status); }
 
 function toggleFamilyDirectoryView() {
@@ -908,16 +1041,20 @@ function closeCounterDirectoryView() {
   document.getElementById('quickCounterDirectoryView').classList.add('hidden');
 }
 
-function deleteEntireFamilyRecord(key, familyNo) {
+async function deleteEntireFamilyRecord(key, familyNo) {
   if (!confirm(`⚠️ Family Card #${familyNo} பதிவை நிரந்தரமாக நீக்கவா?`)) return;
-  delete masterDatabaseFile[key];
-  saveLocalDatabase();
-  syncFamilyToCloud({ action: "DELETE", fNo: familyNo });
-  updateParishDashboardCounters();
-  renderWorkflowRecords(currentWorkflowFilter);
-  if (currentEditingKey === key) resetForm();
-  document.getElementById('activeCardDisplayZone').innerHTML = '';
-  alert(`🗑️ Family Card #${familyNo} நீக்கப்பட்டது.`);
+  try {
+    await deleteRecordFromSupabase(familyNo);
+    delete masterDatabaseFile[key];
+    saveLocalDatabase();
+    updateParishDashboardCounters();
+    renderWorkflowRecords(currentWorkflowFilter);
+    if (currentEditingKey === key) resetForm();
+    document.getElementById('activeCardDisplayZone').innerHTML = '';
+    alert(`🗑️ Family Card #${familyNo} நீக்கப்பட்டது.`);
+  } catch (err) {
+    alert('❌ நீக்க முடியவில்லை: ' + err.message);
+  }
 }
 
 function togglePasswordVisibility(fieldId) {
@@ -1045,7 +1182,8 @@ function buildFamilyReportHtml(records, title, tamilTitle, separatePages) {
         </td>
       </tr>`).join('') : '<tr><td colspan="6">No members recorded.</td></tr>';
 
-    const photoHtml = family.familyPhoto ? `<img class="family-photo" src="${escapeHtml(family.familyPhoto)}" alt="Family Photo">` : '';
+    const photoSrc = family._resolvedHeroPhoto || (!isStoragePath(family.familyPhoto) ? family.familyPhoto : '');
+    const photoHtml = photoSrc ? `<img class="family-photo" src="${escapeHtml(photoSrc)}" alt="Family Photo">` : '';
     const pageBreakStyle = separatePages && idx < records.length - 1 ? 'page-break-after:always;break-after:page;' : '';
 
     return `<section class="family-card" style="${pageBreakStyle}">
@@ -1055,7 +1193,7 @@ function buildFamilyReportHtml(records, title, tamilTitle, separatePages) {
       </div>
       ${photoHtml}
       <p><b>Anbiyam:</b> ${escapeHtml(family.anbiyam || '--')} &nbsp; <b>Address:</b> ${escapeHtml(family.address || '--')}</p>
-      <p><b>Login ID:</b> ${escapeHtml(family.loginId || '--')} ${family.locationUrl ? `&nbsp; | &nbsp; <b>Map:</b> ${escapeHtml(family.locationUrl)}` : ''}</p>
+      <p><b>Ref ID:</b> ${escapeHtml(family.loginId || '--')} ${family.locationUrl ? `&nbsp; | &nbsp; <b>Map:</b> ${escapeHtml(family.locationUrl)}` : ''}</p>
       <table>
         <thead><tr><th>#</th><th>Name</th><th>Age</th><th>DOB</th><th>Profession</th><th>Phone</th></tr></thead>
         <tbody>${memberRows}</tbody>
@@ -1095,16 +1233,24 @@ function openPrintWindowWithHtml(html) {
   return true;
 }
 
-function exportFamilyStatusPDF(status, separatePages) {
+async function attachSignedPhotosForReport(records) {
+  for (const rec of records) {
+    rec.family._resolvedHeroPhoto = await resolvePhotoUrl(rec.family.familyPhoto);
+  }
+  return records;
+}
+
+async function exportFamilyStatusPDF(status, separatePages) {
   const valid = status === 'draft' ? 'draft' : 'final';
   const records = Object.entries(masterDatabaseFile)
     .filter(([, f]) => f && !f._deleted && getFamilyStatus(f) === valid)
-    .map(([key, family]) => ({ key, family }))
+    .map(([key, family]) => ({ key, family: { ...family } }))
     .sort((a, b) => String(a.family.fNo || '').localeCompare(String(b.family.fNo || ''), undefined, { numeric: true }));
   if (!records.length) {
     alert(valid === 'draft' ? 'Draft பதிவுகள் இல்லை.' : 'Final பதிவுகள் இல்லை.');
     return;
   }
+  await attachSignedPhotosForReport(records);
   const html = buildFamilyReportHtml(
     records,
     valid === 'draft' ? 'DRAFT FAMILY RECORDS' : 'FINAL SUBMISSION RECORDS',
@@ -1114,17 +1260,18 @@ function exportFamilyStatusPDF(status, separatePages) {
   openPrintWindowWithHtml(html);
 }
 
-function exportSeparateFamilyPDFs(status) {
+async function exportSeparateFamilyPDFs(status) {
   const valid = status === 'draft' ? 'draft' : 'final';
   const records = Object.entries(masterDatabaseFile)
     .filter(([, f]) => f && !f._deleted && getFamilyStatus(f) === valid)
-    .map(([key, family]) => ({ key, family }))
+    .map(([key, family]) => ({ key, family: { ...family } }))
     .sort((a, b) => String(a.family.fNo || '').localeCompare(String(b.family.fNo || ''), undefined, { numeric: true }));
   if (!records.length) {
     alert(valid === 'draft' ? 'Draft பதிவுகள் இல்லை.' : 'Final பதிவுகள் இல்லை.');
     return;
   }
   if (!confirm(`${records.length} குடும்பங்களுக்கும் தனித்தனி PDF/Print விண்டோக்கள் திறக்கப்படும். தொடரலாமா?`)) return;
+  await attachSignedPhotosForReport(records);
   records.forEach((rec, i) => {
     setTimeout(() => {
       const html = buildFamilyReportHtml(
@@ -1138,13 +1285,15 @@ function exportSeparateFamilyPDFs(status) {
   });
 }
 
-function exportSingleFamilyPDF(key) {
+async function exportSingleFamilyPDF(key) {
   const family = masterDatabaseFile[key];
   if (!family || family._deleted) return alert('பதிவு கிடைக்கவில்லை.');
-  const status = getFamilyStatus(family);
+  const copy = { ...family };
+  copy._resolvedHeroPhoto = await resolvePhotoUrl(copy.familyPhoto);
+  const status = getFamilyStatus(copy);
   const html = buildFamilyReportHtml(
-    [{ key, family }],
-    `FAMILY #${family.fNo} (${status.toUpperCase()})`,
+    [{ key, family: copy }],
+    `FAMILY #${copy.fNo} (${status.toUpperCase()})`,
     status === 'draft' ? 'வரைவு குடும்பப் பதிவு' : 'இறுதி குடும்பப் பதிவு',
     false
   );
@@ -1172,7 +1321,7 @@ function importOfflineDataFile(event) {
   const file = event.target.files && event.target.files[0];
   if (!file) return;
   const reader = new FileReader();
-  reader.onload = function(e) {
+  reader.onload = async function(e) {
     try {
       const raw = String(e.target.result || '').replace(/^\uFEFF/, '').trim();
       const imported = JSON.parse(raw);
@@ -1181,11 +1330,16 @@ function importOfflineDataFile(event) {
       }
       masterDatabaseFile = { ...masterDatabaseFile, ...imported };
       saveLocalDatabase();
+      for (const fam of Object.values(imported)) {
+        if (fam && !fam._deleted && fam.fNo) {
+          await upsertRecordToSupabase(fam, getFamilyStatus(fam));
+        }
+      }
       updateParishDashboardCounters();
       renderWorkflowRecords(currentWorkflowFilter);
-      alert("🎉 Import Successful! (.json)");
+      alert("🎉 Import & Cloud Sync Successful! (.json)");
     } catch (err) {
-      alert("⚠️ Invalid JSON file. சரியான .json backup ஃபைலைத் தேர்ந்தெடுக்கவும்.");
+      alert("⚠️ Invalid JSON or Sync error: " + err.message);
     } finally {
       event.target.value = '';
     }
@@ -1193,14 +1347,17 @@ function importOfflineDataFile(event) {
   reader.readAsText(file, 'utf-8');
 }
 
-function generateVisualDisplayBox(family, elementId, key) {
+async function generateVisualDisplayBox(family, elementId, key) {
   const target = document.getElementById(elementId);
   const status = getFamilyStatus(family);
   const mList = normalizeMembers(family);
-  const familyHeroHTML = family.familyPhoto ? `<img src="${escapeHtml(family.familyPhoto)}" class="family-hero-photo" alt="Family Portrait">` : '';
+  const heroSrc = await resolvePhotoUrl(family.familyPhoto);
+  const familyHeroHTML = heroSrc ? `<img src="${escapeHtml(heroSrc)}" class="family-hero-photo" alt="Family Portrait">` : '';
 
-  const membersCardsHTML = mList.length ? mList.map(m => {
-    const avatarSrc = m.photo || "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 24 24' fill='%23ccc'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>";
+  const fallbackAvatar = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 24 24' fill='%23ccc'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>";
+
+  const memberCards = await Promise.all(mList.map(async m => {
+    const avatarSrc = (await resolvePhotoUrl(m.photo)) || fallbackAvatar;
     const age = m.dob ? calculateAgeFromDOB(m.dob) : (m.age || 'N/A');
     return `
       <div class="visual-member-card">
@@ -1218,9 +1375,12 @@ function generateVisualDisplayBox(family, elementId, key) {
           </div>
         </div>
       </div>`;
-  }).join('') : `<p style="font-size:0.85rem; color:#777; font-style:italic;">No family members listed.</p>`;
+  }));
 
-  const pwdId = `pwd_${elementId}_${escapeHtml(family.fNo)}`;
+  const membersCardsHTML = memberCards.length
+    ? memberCards.join('')
+    : `<p style="font-size:0.85rem; color:#777; font-style:italic;">No family members listed.</p>`;
+
   const locationButtonHTML = family.locationUrl
     ? `<div style="margin-top:10px;"><a href="${escapeHtml(family.locationUrl)}" target="_blank" rel="noopener" style="display:inline-block;padding:10px 15px;background:#2563eb;color:white;text-decoration:none;border-radius:8px;font-weight:bold;font-size:0.85rem;">🗺️ Open Map & Navigate</a></div>`
     : '';
@@ -1247,22 +1407,12 @@ function generateVisualDisplayBox(family, elementId, key) {
       <div class="card-info-box">
         <b>⛪ Anbiyam Unit (NBM):</b> ${escapeHtml(family.anbiyam || 'Not Specified')}<br>
         <b>🏠 Address:</b> ${escapeHtml(family.address || 'Not Added')}<br>
-        <span style="font-size:0.78rem; color:#475569;">
-          ID: <b>${escapeHtml(family.loginId)}</b> |
-          Pwd: <b id="${pwdId}" data-pwd="${escapeHtml(family.password)}">••••••</b>
-          <button type="button" style="width:auto;padding:2px 7px;font-size:0.72rem;background:#475569;margin-left:4px;" onclick="toggleMaskedText('${pwdId}')">Show</button>
-        </span>
+        <span style="font-size:0.78rem; color:#475569;">Ref ID: <b>${escapeHtml(family.loginId || '-')}</b></span>
         ${locationButtonHTML}
       </div>
       ${membersCardsHTML}
       ${actionsHTML}
     </div>`;
-}
-
-function toggleMaskedText(id) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  el.textContent = el.textContent === '••••••' ? el.dataset.pwd : '••••••';
 }
 
 function buildSearchTerms(query) {
@@ -1286,20 +1436,11 @@ function executeMasterSearch() {
   Object.entries(masterDatabaseFile).forEach(([key, family]) => {
     if (!family || family._deleted) return;
     const mList = normalizeMembers(family);
-    const haystack = [
-      family.fNo,
-      family.anbiyam,
-      family.address,
-      ...mList.map(m => m.name)
-    ].join(' ').toLowerCase();
-
-    const hit = terms.some(t => haystack.includes(t));
-    if (hit) {
+    const haystack = [family.fNo, family.anbiyam, family.address, ...mList.map(m => m.name)].join(' ').toLowerCase();
+    if (terms.some(t => haystack.includes(t))) {
       matches++;
       const status = getFamilyStatus(family);
-      const matchedNames = mList
-        .filter(m => terms.some(t => (m.name || '').toLowerCase().includes(t)))
-        .map(m => m.name);
+      const matchedNames = mList.filter(m => terms.some(t => (m.name || '').toLowerCase().includes(t))).map(m => m.name);
       displayDiv.innerHTML += `
         <div style="background:#ffffff; padding:10px 12px; margin-top:8px; border-radius:10px; border:1.5px solid #cbd5e1; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
           <div>
@@ -1322,36 +1463,26 @@ function startTamilVoiceControl() {
   const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   const statusEl = document.getElementById('voiceStatusText');
   const btn = document.getElementById('voiceSearchBtn');
-
-  if (!SpeechRecognition) {
-    alert('இந்த பிரவுசரில் Voice Control இல்லை. Google Chrome / Edge பயன்படுத்தவும்.');
-    return;
-  }
+  if (!SpeechRecognition) return alert('Google Chrome / Edge பயன்படுத்தவும்.');
 
   const recognition = new SpeechRecognition();
   recognition.lang = 'ta-IN';
   recognition.interimResults = false;
   recognition.maxAlternatives = 1;
-
   btn.innerText = '🛑 கேட்கிறேன்...';
   btn.style.background = '#d97706';
-  statusEl.innerText = 'பேசுங்கள்... (எ.கா: "312-வது ஃபேமிலி ஓபன் பண்ணு" அல்லது பெயர் சொல்லுங்கள்)';
+  statusEl.innerText = 'பேசுங்கள்...';
 
-  recognition.onresult = function(event) {
+  recognition.onresult = event => {
     const transcript = event.results[0][0].transcript.trim();
     statusEl.innerText = `நீங்கள் சொன்னது: "${transcript}"`;
     handleVoiceCommand(transcript);
   };
-
-  recognition.onerror = function(event) {
-    statusEl.innerText = `Voice பிழை: ${event.error}`;
-  };
-
-  recognition.onend = function() {
+  recognition.onerror = event => { statusEl.innerText = `Voice பிழை: ${event.error}`; };
+  recognition.onend = () => {
     btn.innerText = '🎤 தமிழ் Voice';
     btn.style.background = 'linear-gradient(135deg,#e11d48,#be123c)';
   };
-
   recognition.start();
 }
 
@@ -1359,7 +1490,6 @@ function handleVoiceCommand(text) {
   const lower = text.toLowerCase();
   const numberMatch = lower.match(/\d+/);
   const wantsOpen = /ஓபன்|திற|காட்டு|open|show/.test(lower);
-
   if (numberMatch && wantsOpen) {
     const cardNo = numberMatch[0];
     const key = 'church_family_' + cardNo;
@@ -1369,23 +1499,18 @@ function handleVoiceCommand(text) {
       return;
     }
     executeMasterSearch();
-    alert(`Card #${cardNo} நேரடியாகக் கிடைக்கவில்லை. Search முடிவுகளைப் பார்க்கவும்.`);
     return;
   }
-
-  const cleaned = text
-    .replace(/ஃபேமிலி|குடும்பம்|குடும்ப|பேர்|உள்ளவங்க|இருக்கவங்க|எல்லாரையும்|சொல்லு|தேடு|எடு/g, '')
-    .trim();
-
+  const cleaned = text.replace(/ஃபேமிலி|குடும்பம்|குடும்ப|பேர்|உள்ளவங்க|இருக்கவங்க|எல்லாரையும்|சொல்லு|தேடு|எடு/g, '').trim();
   document.getElementById('adminSearchInput').value = cleaned || (numberMatch ? numberMatch[0] : text);
   executeMasterSearch();
 }
 
-function loadFamilyIntoWorkspace(key, forceDraftOpen) {
+async function loadFamilyIntoWorkspace(key, forceDraftOpen) {
   const family = masterDatabaseFile[key];
   if (!family || family._deleted) return;
   const status = getFamilyStatus(family);
-  generateVisualDisplayBox(family, 'activeCardDisplayZone', key);
+  await generateVisualDisplayBox(family, 'activeCardDisplayZone', key);
   if (status === 'final' && !forceDraftOpen) {
     currentEditingKey = key;
     currentRecordStatus = 'final';
@@ -1405,20 +1530,21 @@ function loadFamilyIntoWorkspace(key, forceDraftOpen) {
   document.getElementById('houseLocationUrl').value = family.locationUrl || '';
 
   const heroPrev = document.getElementById('familyHeroPhotoPreview');
+  temporaryFamilyPhotoPreviewData = "";
   if (family.familyPhoto) {
-    document.getElementById('familyHeroPhotoUrl').value = family.familyPhoto.startsWith('http') ? family.familyPhoto : '';
-    heroPrev.src = family.familyPhoto;
+    document.getElementById('familyHeroPhotoUrl').value = isStoragePath(family.familyPhoto) ? family.familyPhoto : (family.familyPhoto.startsWith('http') ? family.familyPhoto : '');
+    heroPrev.src = await resolvePhotoUrl(family.familyPhoto);
     heroPrev.style.display = 'block';
-    temporaryFamilyPhotoBase64 = family.familyPhoto;
+    temporaryFamilyPhotoPath = family.familyPhoto;
   } else {
     document.getElementById('familyHeroPhotoUrl').value = '';
     heroPrev.style.display = 'none';
-    temporaryFamilyPhotoBase64 = '';
+    temporaryFamilyPhotoPath = '';
   }
 
   tempFamily.members = JSON.parse(JSON.stringify(normalizeMembers(family)));
   renderMembersList();
-  showFamilySaveFeedback(`📝 Draft திறக்கப்பட்டது (${tempFamily.members.length} உறுப்பினர்கள்). திருத்திய பிறகு SAVE FAMILY DRAFT அல்லது FINAL SUBMISSION கொடுக்கவும்.`, '#b45309');
+  showFamilySaveFeedback(`📝 Draft திறக்கப்பட்டது (${tempFamily.members.length} உறுப்பினர்கள்).`, '#b45309');
   closeCounterDirectoryView();
 }
 
@@ -1428,10 +1554,11 @@ function openMemberFormForNew() {
   document.getElementById('memberForm').classList.remove('hidden');
   document.querySelectorAll('#memberForm input').forEach(el => el.value = '');
   document.getElementById('memberPhotoPreview').style.display = 'none';
-  temporaryMemberPhotoBase64 = "";
+  temporaryMemberPhotoPreviewData = "";
+  temporaryMemberPhotoPath = "";
 }
 
-function editMember(index) {
+async function editMember(index) {
   editingMemberIndex = index;
   const m = tempFamily.members[index];
   document.getElementById('memberFormTitle').innerText = "✏️ Edit Member Profile";
@@ -1442,19 +1569,18 @@ function editMember(index) {
     mConf:'conf', mConfPlace:'confPlace', mMar:'mar', mMarPlace:'marPlace',
     mDeath:'death', mDeathPlace:'deathPlace'
   };
-  Object.entries(map).forEach(([id, prop]) => {
-    document.getElementById(id).value = m[prop] || '';
-  });
+  Object.entries(map).forEach(([id, prop]) => { document.getElementById(id).value = m[prop] || ''; });
   updateMemberAgeFromDOB();
   const prev = document.getElementById('memberPhotoPreview');
+  temporaryMemberPhotoPreviewData = "";
   if (m.photo) {
-    document.getElementById('memberPhotoUrl').value = m.photo.startsWith('http') ? m.photo : '';
-    temporaryMemberPhotoBase64 = m.photo;
-    prev.src = m.photo;
+    document.getElementById('memberPhotoUrl').value = isStoragePath(m.photo) ? m.photo : (m.photo.startsWith('http') ? m.photo : '');
+    temporaryMemberPhotoPath = m.photo;
+    prev.src = await resolvePhotoUrl(m.photo);
     prev.style.display = 'block';
   } else {
     document.getElementById('memberPhotoUrl').value = '';
-    temporaryMemberPhotoBase64 = '';
+    temporaryMemberPhotoPath = '';
     prev.style.display = 'none';
   }
 }
@@ -1480,7 +1606,7 @@ function saveMemberToTemp() {
     marPlace: document.getElementById('mMarPlace').value.trim(),
     death: document.getElementById('mDeath').value,
     deathPlace: document.getElementById('mDeathPlace').value.trim(),
-    photo: photoUrl || temporaryMemberPhotoBase64 || ''
+    photo: temporaryMemberPhotoPreviewData || photoUrl || temporaryMemberPhotoPath || ''
   };
   if (editingMemberIndex >= 0) tempFamily.members[editingMemberIndex] = memberObj;
   else tempFamily.members.push(memberObj);
@@ -1509,8 +1635,10 @@ function resetForm() {
   currentRecordStatus = 'new';
   updateWorkspaceBadge();
   tempFamily = { members: [] };
-  temporaryFamilyPhotoBase64 = "";
-  temporaryMemberPhotoBase64 = "";
+  temporaryFamilyPhotoPath = "";
+  temporaryFamilyPhotoPreviewData = "";
+  temporaryMemberPhotoPath = "";
+  temporaryMemberPhotoPreviewData = "";
   document.getElementById('familyHeroPhotoPreview').style.display = 'none';
   document.getElementById('activeCardDisplayZone').innerHTML = '';
   document.getElementById('gpsStatus').innerText = '';
@@ -1520,35 +1648,6 @@ function resetForm() {
   });
   document.getElementById('famPassword').value = "Carmel";
   renderMembersList();
-}
-
-function handleAdminAuthentication() {
-  if (document.getElementById('adminSecretPass').value.trim() === "Carmel OCD") {
-    document.getElementById('loginScreen').classList.add('hidden');
-    document.getElementById('adminDashboard').classList.remove('hidden');
-    updateParishDashboardCounters();
-    renderWorkflowRecords();
-    updateWorkspaceBadge();
-    fetchCloudDataOnLoad();
-  } else {
-    alert("Access Denied.");
-  }
-}
-
-function handleFamilyLogin() {
-  const uid = document.getElementById('famUid').value.trim();
-  const pwd = document.getElementById('famPwd').value.trim();
-  for (const family of Object.values(masterDatabaseFile)) {
-    if (!family || family._deleted) continue;
-    if (getFamilyStatus(family) === 'final' && family.loginId === uid && family.password === pwd) {
-      document.getElementById('loginScreen').classList.add('hidden');
-      document.getElementById('familyView').classList.remove('hidden');
-      document.getElementById('vTitle').innerText = "Parish Card: Family #" + family.fNo;
-      generateVisualDisplayBox(family, 'vCardOutputZone');
-      return;
-    }
-  }
-  alert("No matching Final family credentials found.");
 }
 
 document.getElementById('fNo').addEventListener('keyup', function() {

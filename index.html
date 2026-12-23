@@ -7,335 +7,248 @@
 <style>
 :root {
   --primary-velvet: #721c24;
-  --primary-deep: #3d0c12;
-  --gold-accent: #eab308;
-  --gold-soft: #fef08a;
-  --holy-white: #fffdf9;
-  --text-dark: #1e293b;
-  --shadow-elegant: 0 18px 40px -12px rgba(15, 23, 42, 0.25);
-  --excel-blue: #0f766e;
-  --royal-blue: #2563eb;
-  --violet-accent: #7c3aed;
-  --amber-accent: #d97706;
-  --emerald-accent: #15803d;
+  --gold-accent: #d4af37;
+  --holy-white: #fdfbf7;
+  --text-dark: #2d2d2d;
+  --shadow-elegant: 0 10px 25px -5px rgba(0, 0, 0, 0.15);
+  --excel-blue: #107c41;
 }
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background:
-    radial-gradient(circle at top left, rgba(234, 179, 8, 0.22), transparent 35%),
-    radial-gradient(circle at bottom right, rgba(124, 58, 237, 0.16), transparent 40%),
-    linear-gradient(135deg, #fdf4e3 0%, #ede4f7 50%, #e0f2fe 100%);
+  background: linear-gradient(135deg, #f5f0e6 0%, #e6dfd3 100%);
   margin: 0;
   padding: 15px;
   color: var(--text-dark);
 }
 .container {
-  width: 96%;
-  max-width: 1240px;
-  margin: 18px auto;
+  width: 95%;
+  max-width: 1200px;
+  margin: 20px auto;
   background: var(--holy-white);
-  padding: 26px;
-  border-radius: 24px;
+  padding: 25px;
+  border-radius: 20px;
   box-shadow: var(--shadow-elegant);
-  border: 2.5px solid var(--gold-accent);
+  border: 2px solid var(--gold-accent);
   box-sizing: border-box;
 }
-#loginScreen { text-align: center; max-width: 520px; margin: 0 auto; }
 .church-banner-fallback {
-  background: linear-gradient(135deg, var(--primary-deep) 0%, var(--primary-velvet) 55%, #9f1239 100%);
-  color: var(--gold-soft);
-  padding: 26px 18px;
-  border-radius: 18px;
+  background: linear-gradient(135deg, var(--primary-velvet) 0%, #4a1217 100%);
+  color: var(--gold-accent);
+  padding: 25px 15px;
+  border-radius: 14px;
   margin-bottom: 20px;
   text-align: center;
-  border: 2px solid var(--gold-accent);
-  box-shadow: 0 12px 24px rgba(114, 28, 36, 0.3);
 }
-.cross-icon { font-size: 2.4rem; display: block; margin-bottom: 6px; text-shadow: 0 2px 8px rgba(0,0,0,0.4); }
-h1 { color: var(--gold-soft); font-size: 1.45rem; margin: 0; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; }
-.sub-header { color: #fde68a; font-size: 0.92rem; margin: 6px 0 0 0; font-weight: 500; font-style: italic; }
+.cross-icon { font-size: 2.2rem; display: block; margin-bottom: 5px; }
+h1 { color: var(--gold-accent); font-size: 1.4rem; margin: 0; font-weight: 700; text-transform: uppercase; }
+.sub-header { color: #ffffff; font-size: 0.9rem; margin: 5px 0 0 0; font-weight: 300; font-style: italic; }
 .panel-box {
   background: #ffffff;
   padding: 20px;
-  border-radius: 16px;
-  margin-top: 18px;
-  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
-  border: 1px solid #e2e8f0;
-  border-top: 5px solid var(--primary-velvet);
+  border-radius: 12px;
+  margin-top: 20px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  border: 1px solid #e8e2d5;
+  border-top: 4px solid var(--primary-velvet);
 }
-.panel-box.member-box { border-top: 5px solid var(--royal-blue); background: linear-gradient(180deg, #eff6ff 0%, #ffffff 38%); }
-.panel-box.analytics-box { border-top: 5px solid var(--excel-blue); background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 40%); }
-.panel-box.events-box { border-top: 5px solid var(--violet-accent); background: linear-gradient(180deg, #f5f3ff 0%, #ffffff 40%); }
-.panel-box.search-box { border-top: 5px solid #ec4899; background: linear-gradient(180deg, #fdf2f8 0%, #fffbeb 100%); }
-.panel-box.workflow-box { border-top: 5px solid var(--amber-accent); background: linear-gradient(180deg, #fffbeb 0%, #ffffff 42%); }
+.panel-box.member-box { border-top: 4px solid var(--gold-accent); }
+.panel-box.analytics-box { border-top: 4px solid var(--excel-blue); background: #f4faf6; }
+.panel-box.events-box { border-top: 4px solid #8e44ad; background: #fbf7ff; }
 .stats-summary-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 15px;
-  margin-bottom: 16px;
+  margin-bottom: 15px;
 }
 .stat-card {
-  background: linear-gradient(135deg, #721c24 0%, #be123c 100%);
+  background: linear-gradient(135deg, #721c24 0%, #4a1217 100%);
   color: #ffffff;
-  padding: 16px;
-  border-radius: 16px;
+  padding: 15px;
+  border-radius: 12px;
   text-align: center;
-  border: 2px solid var(--gold-accent);
+  border: 1px solid var(--gold-accent);
   cursor: pointer;
   transition: transform 0.2s, box-shadow 0.2s;
-  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.15);
 }
-.stat-card.people-card { background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%); }
-.stat-card.draft-card { background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%); }
-.stat-card.final-card { background: linear-gradient(135deg, #15803d 0%, #10b981 100%); }
-.stat-card:hover { transform: translateY(-4px); box-shadow: 0 14px 24px rgba(15, 23, 42, 0.25); }
-.stat-number { font-size: 2rem; font-weight: 900; color: #fef08a; margin-top: 6px; }
-.stat-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.7px; font-weight: 700; }
+.stat-card:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(114, 28, 36, 0.4); }
+.stat-number { font-size: 1.8rem; font-weight: bold; color: var(--gold-accent); margin-top: 5px; }
+.stat-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; }
 .quick-view-panel {
   background: #ffffff;
-  border: 2px solid var(--royal-blue);
-  border-radius: 14px;
-  padding: 16px;
+  border: 2px solid var(--gold-accent);
+  border-radius: 12px;
+  padding: 15px;
   margin-bottom: 20px;
-  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.12);
 }
-h2 { font-size: 1.12rem; margin-top: 0; color: var(--primary-velvet); display: flex; align-items: center; gap: 8px; }
+h2 { font-size: 1.1rem; margin-top: 0; color: var(--primary-velvet); display: flex; align-items: center; gap: 8px; }
 .form-group { margin-bottom: 14px; text-align: left; }
 .form-row { display: flex; flex-wrap: wrap; gap: 15px; }
-.form-row .form-group { flex: 1; min-width: 240px; }
+.form-row .form-group { flex: 1; min-width: 250px; }
 .password-wrapper { position: relative; display: flex; align-items: center; }
 .password-wrapper input { padding-right: 40px; }
 .toggle-password { position: absolute; right: 12px; cursor: pointer; color: #64748b; font-size: 1.1rem; user-select: none; }
-label { display: block; font-size: 0.76rem; font-weight: 700; margin-bottom: 5px; color: #334155; text-transform: uppercase; }
+label { display: block; font-size: 0.75rem; font-weight: 700; margin-bottom: 5px; color: #5a5449; text-transform: uppercase; }
 input, select {
   width: 100%;
-  padding: 11px 12px;
-  border: 1.5px solid #cbd5e1;
-  border-radius: 10px;
+  padding: 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
   box-sizing: border-box;
   font-size: 0.95rem;
-  background: #ffffff;
-  color: #0f172a;
+  background: #faf9f6;
 }
-input:focus, select:focus { border-color: var(--royal-blue); outline: none; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14); }
-input[type="file"] { padding: 6px; background: #fef3c7; font-size: 0.85rem; border: 1.5px dashed var(--amber-accent); }
+input:focus { border-color: var(--primary-velvet); outline: none; background: #fff; }
+input[type="file"] { padding: 5px; background: #f1ede4; font-size: 0.85rem; border: 1px dashed var(--gold-accent); }
 button {
   width: 100%;
-  padding: 12px 14px;
-  background: linear-gradient(135deg, var(--primary-velvet) 0%, #9f1239 100%);
-  color: #ffffff;
+  padding: 13px;
+  background: var(--primary-velvet);
+  color: white;
   border: none;
-  border-radius: 10px;
-  font-weight: 700;
-  font-size: 0.94rem;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 0.95rem;
   cursor: pointer;
   margin-top: 5px;
-  transition: transform 0.15s, box-shadow 0.15s;
 }
-button:hover { transform: translateY(-1px); box-shadow: 0 6px 14px rgba(15, 23, 42, 0.18); }
-.section-title {
-  color: #ffffff;
-  background: linear-gradient(90deg, var(--primary-velvet) 0%, #4338ca 100%);
-  padding: 10px 14px;
-  border-radius: 10px;
-  margin-top: 24px;
-  font-size: 1.03rem;
-}
-.member-list { background: #f8fafc; padding: 12px; border-radius: 10px; margin-top: 10px; border: 1.5px solid #cbd5e1; }
-.member-row { display: flex; align-items: center; justify-content: space-between; padding: 9px 4px; border-bottom: 1px dashed #cbd5e1; font-size: 0.9rem; gap: 10px; }
-.img-preview { width: 104px; height: 104px; object-fit: contain; background: #0f172a; border-radius: 10px; border: 2px solid var(--gold-accent); margin-top: 6px; display: none; }
-.family-img-preview { width: 100%; max-height: 260px; object-fit: contain; background: #0f172a; border-radius: 12px; border: 2px dashed var(--gold-accent); margin-top: 6px; display: none; }
-.family-data-card { background: #ffffff; border: 2px solid #0f172a; border-radius: 16px; padding: 18px; margin-top: 20px; margin-bottom: 24px; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1); }
-.card-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2.5px solid var(--primary-velvet); padding-bottom: 8px; margin-bottom: 12px; gap: 8px; flex-wrap: wrap; }
-.card-title { font-size: 1.12rem; font-weight: 800; color: var(--primary-velvet); margin: 0; }
-.card-id-badge { background: linear-gradient(135deg, #0f172a, #334155); color: #fef08a; padding: 4px 10px; border-radius: 8px; font-weight: 800; font-size: 0.85rem; display: inline-block; margin-left: 6px; }
-.family-hero-photo { width: 100%; max-height: 310px; object-fit: contain; background: #0f172a; border-radius: 12px; border: 1.5px solid #cbd5e1; margin-bottom: 12px; }
-.card-info-box { background: linear-gradient(135deg, #fffbeb 0%, #eff6ff 100%); padding: 12px; border-radius: 10px; border: 1px solid #cbd5e1; margin-bottom: 14px; font-size: 0.92rem; }
-.visual-member-card { background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 12px; margin-bottom: 12px; display: flex; gap: 12px; align-items: flex-start; }
-.member-avatar { width: 88px; height: 88px; object-fit: contain; background: #0f172a; border-radius: 10px; border: 2px solid var(--gold-accent); flex-shrink: 0; }
+button:hover { opacity: 0.94; }
+.section-title { color: var(--primary-velvet); border-bottom: 2px solid #f3ebd9; padding-bottom: 4px; margin-top: 25px; font-size: 1.05rem; }
+.member-list { background: #fdfcf7; padding: 12px; border-radius: 8px; margin-top: 10px; border: 1px solid #ebdcb9; }
+.member-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed #e2e8f0; font-size: 0.9rem; gap: 10px; }
+.img-preview { width: 100px; height: 100px; object-fit: contain; background: #2d2d2d; border-radius: 8px; border: 2px solid var(--gold-accent); margin-top: 5px; display: none; }
+.family-img-preview { width: 100%; max-height: 250px; object-fit: contain; background: #2d2d2d; border-radius: 8px; border: 2px dashed var(--gold-accent); margin-top: 5px; display: none; }
+.family-data-card { background: #ffffff; border: 2px solid #2d2d2d; border-radius: 12px; padding: 18px; margin-top: 20px; margin-bottom: 25px; box-shadow: 0 5px 15px rgba(0,0,0,0.06); }
+.card-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--primary-velvet); padding-bottom: 6px; margin-bottom: 12px; gap: 8px; flex-wrap: wrap; }
+.card-title { font-size: 1.1rem; font-weight: bold; color: var(--primary-velvet); margin: 0; }
+.card-id-badge { background: #2d2d2d; color: #ffffff; padding: 3px 8px; border-radius: 5px; font-weight: bold; font-size: 0.85rem; display: inline-block; margin-left: 6px; }
+.family-hero-photo { width: 100%; max-height: 300px; object-fit: contain; background: #2d2d2d; border-radius: 8px; border: 1px solid #cbd5e1; margin-bottom: 12px; }
+.card-info-box { background: #fdfbf7; padding: 10px; border-radius: 6px; border: 1px solid #ebdcb9; margin-bottom: 15px; font-size: 0.9rem; }
+.visual-member-card { background: #fdfdfd; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px; margin-bottom: 12px; display: flex; gap: 12px; align-items: flex-start; }
+.member-avatar { width: 85px; height: 85px; object-fit: contain; background: #2d2d2d; border-radius: 6px; border: 1px solid var(--gold-accent); flex-shrink: 0; }
 .member-details { flex-grow: 1; }
-.member-name-heading { font-size: 1.02rem; font-weight: 800; color: #1d4ed8; margin: 0 0 4px 0; }
-.sacramental-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 6px; margin-top: 8px; background: #f8fafc; padding: 8px; border-radius: 8px; border: 1px solid #e2e8f0; }
-.sacrament-item { font-size: 0.79rem; color: #334155; }
-.analytics-result-row, .event-result-row { background: #ffffff; border-left: 5px solid var(--excel-blue); padding: 10px 12px; border-radius: 10px; margin-bottom: 8px; border: 1px solid #e2e8f0; font-size: 0.87rem; }
-.event-result-row { border-left-color: var(--violet-accent); }
-.sacrament-box-group { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px; margin-bottom: 8px; }
-.btn-delete { background: linear-gradient(135deg, #dc2626, #991b1b); color: white; padding: 7px 12px; border-radius: 8px; border: none; font-size: 0.8rem; font-weight: 700; cursor: pointer; width: auto; }
+.member-name-heading { font-size: 1rem; font-weight: bold; color: var(--primary-velvet); margin: 0 0 4px 0; }
+.sacramental-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 6px; margin-top: 6px; background: #f8f9fa; padding: 8px; border-radius: 4px; border: 1px solid #e2e8f0; }
+.sacrament-item { font-size: 0.78rem; color: #475569; }
+.analytics-result-row, .event-result-row { background: #ffffff; border-left: 4px solid var(--excel-blue); padding: 10px 12px; border-radius: 6px; margin-bottom: 8px; border: 1px solid #e2e8f0; font-size: 0.85rem; }
+.event-result-row { border-left-color: #8e44ad; }
+.sacrament-box-group { background: #fcfbfa; border: 1px solid #e8e2d5; border-radius: 6px; padding: 8px; margin-bottom: 8px; }
+.btn-delete { background: #dc3545; color: white; padding: 6px 12px; border-radius: 6px; border: none; font-size: 0.8rem; font-weight: bold; cursor: pointer; width: auto; }
 .hidden { display: none; }
-.workflow-actions { display:grid; grid-template-columns:repeat(auto-fit,minmax(195px,1fr)); gap:9px; margin-top:12px; }
+.workflow-actions { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:8px; margin-top:12px; }
 .workflow-actions button { margin:0; }
-.status-pill { display:inline-block; padding:4px 10px; border-radius:999px; font-size:.75rem; font-weight:800; margin:4px 0; }
-.status-draft { background:#fef3c7; color:#92400e; border:1px solid #f59e0b; }
-.status-final { background:#dcfce7; color:#166534; border:1px solid #16a34a; }
-.workflow-note { font-size:.84rem; color:#334155; background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:11px; margin:10px 0; }
+.status-pill { display:inline-block; padding:4px 9px; border-radius:20px; font-size:.75rem; font-weight:700; margin:4px 0; }
+.status-draft { background:#fff1cc; color:#8a5200; }
+.status-final { background:#dcfce7; color:#166534; }
+.workflow-note { font-size:.82rem; color:#475569; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:10px; margin:10px 0; }
 .inline-actions { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
-.inline-actions button { width:auto; padding:7px 11px; font-size:0.8rem; margin:0; }
-.voice-hint { font-size:0.78rem; color:#7c2d12; background:#ffedd5; border:1px solid #fdba74; border-radius:8px; padding:7px 10px; margin-top:6px; }
+.inline-actions button { width:auto; padding:6px 10px; font-size:0.8rem; margin:0; }
+
+/* Updated parish dashboard */
+.dashboard-hero{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--gold-accent);padding-bottom:12px;margin-bottom:16px}
+.dashboard-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}
+.dashboard-stat{border-radius:12px;padding:15px;color:#fff;text-align:center;cursor:pointer;border:1px solid var(--gold-accent);box-shadow:0 4px 10px rgba(0,0,0,.06)}
+.dashboard-stat .stat-label{font-size:.78rem;font-weight:700}
+.dashboard-stat .stat-number{font-size:1.8rem;font-weight:800;margin-top:5px}
+.dashboard-stat.draft-family{background:linear-gradient(135deg,#9a6700,#704800)}
+.dashboard-stat.final-family{background:linear-gradient(135deg,#166534,#14532d)}
+.dashboard-stat.draft-people{background:linear-gradient(135deg,#b45309,#78350f)}
+.dashboard-stat.final-people{background:linear-gradient(135deg,#1d4ed8,#1e3a8a)}
+.search-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px}
+.directory-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.directory-tabs button{width:auto;flex:1;min-width:120px;margin:0}
+.cloud-state{font-size:.78rem;padding:7px 10px;border-radius:8px;background:#eff6ff;color:#1d4ed8}
+@media(max-width:760px){.dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.search-grid{grid-template-columns:1fr 1fr}.search-grid .search-main{grid-column:1/-1}}
+@media(max-width:420px){.container{width:100%;padding:13px}.dashboard-grid{gap:8px}.dashboard-stat{padding:11px 7px}.dashboard-stat .stat-number{font-size:1.5rem}}
+
 </style>
 </head>
 <body>
 <div class="container">
-  <!-- GOOGLE SHEETS LOGIN SCREEN -->
-  <div id="loginScreen">
-    <div class="church-banner-fallback">
-      <span class="cross-icon">✝</span>
-      <h1>Our Lady of Mount Carmel</h1>
-      <p class="sub-header">Parish Registry Application • Google Sheets Cloud Edition</p>
-    </div>
-    <div class="panel-box" style="border-top-color: #0284c7; background: linear-gradient(135deg, #f0f9ff 0%, #eef2ff 100%); text-align: left; padding: 15px;">
-      <p style="margin: 0; font-size: 0.88rem; color: #0f172a; font-weight: 800;">☁️ Cloud & Storage Status:</p>
-      <p id="storageStatusText" style="margin: 4px 0 0 0; font-size: 0.82rem; color: #334155;">Google Sheets Apps Script தயாராக உள்ளது. Login செய்யவும்.</p>
-    </div>
-    <div class="panel-box">
-      <h2>🔐 Authorized Registry Login</h2>
-      <div class="form-group">
-        <label>Email Address</label>
-        <input type="email" id="authEmail" value="xavier1ocd@gmail.com" placeholder="e.g. xavier1ocd@gmail.com">
+  <!-- APP OPENS DIRECTLY TO THE PARISH DASHBOARD; NO LOGIN GATE -->
+  <!-- ADMIN HUB -->
+  <div id="adminDashboard">
+    <div class="dashboard-hero">
+      <div>
+        <h2 style="margin:0;">✝ Our Lady of Mount Carmel – Parish Registry</h2>
+        <div class="cloud-state" id="cloudSyncStatus" style="margin-top:7px;">⏳ Cloud Sync தயாராகிறது...</div>
+        <div id="storageStatusText" style="font-size:.78rem;color:#475569;margin-top:5px;">Local + Cloud Storage தொடங்குகிறது...</div>
       </div>
-      <div class="form-group">
-        <label>Registry Access Note / Password</label>
-        <div class="password-wrapper">
-          <input type="password" id="authPassword" value="Carmel" placeholder="Enter Registry Password..." onkeydown="if(event.key==='Enter') handleSheetsLogin()">
-          <span class="toggle-password" onclick="togglePasswordVisibility('authPassword')">👁️</span>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <span id="activeWorkspaceBadge" class="status-pill status-draft">NEW ENTRY</span>
+        <button type="button" style="width:auto;padding:8px 12px;margin:0;background:#0284c7;font-size:.82rem;" onclick="fetchCloudDataOnLoad()">🔄 Sync Now</button>
+      </div>
+    </div>
+
+    <!-- Four dashboard counters -->
+    <div class="dashboard-grid">
+      <div class="dashboard-stat draft-family" onclick="showFamilyRecordsByStatus('draft')">
+        <div class="stat-label">DRAFT FAMILIES</div><div id="draftFamiliesCount" class="stat-number">0</div>
+      </div>
+      <div class="dashboard-stat final-family" onclick="showFamilyRecordsByStatus('final')">
+        <div class="stat-label">FINAL FAMILIES</div><div id="finalFamiliesCount" class="stat-number">0</div>
+      </div>
+      <div class="dashboard-stat draft-people" onclick="showPeopleByStatus('draft')">
+        <div class="stat-label">DRAFT PEOPLE</div><div id="draftPeopleCount" class="stat-number">0</div>
+      </div>
+      <div class="dashboard-stat final-people" onclick="showPeopleByStatus('final')">
+        <div class="stat-label">FINAL PEOPLE</div><div id="finalPeopleCount" class="stat-number">0</div>
+      </div>
+    </div>
+
+    <!-- Smart Master Search -->
+    <div class="panel-box" style="background:#fffcf0;border-top-color:var(--gold-accent);">
+      <h2>🔎 Master Church Search – Smart Family & Member Search</h2>
+      <div class="search-grid">
+        <div class="form-group search-main" style="margin:0;">
+          <label>பெயர் / தொழில் / அன்பியம் / தொலைபேசி / முகவரி / Card Number</label>
+          <input type="text" id="adminSearchInput" placeholder="எதை வேண்டுமானாலும் உள்ளிடுங்கள்..." onkeydown="if(event.key==='Enter')executeMasterSearch()">
+        </div>
+        <div class="form-group" style="margin:0;">
+          <label>குறைந்த வயது</label><input type="number" id="searchMinAge" min="0" placeholder="உதா: 25">
+        </div>
+        <div class="form-group" style="margin:0;">
+          <label>அதிக வயது</label><input type="number" id="searchMaxAge" min="0" placeholder="உதா: 40">
         </div>
       </div>
-      <button type="button" id="loginBtn" onclick="handleSheetsLogin()">Sign In to Registry</button>
-    </div>
-  </div>
-
-  <!-- ADMIN / REGISTRY HUB -->
-  <div id="adminDashboard" class="hidden">
-    <div style="border-bottom: 3px solid var(--gold-accent); padding-bottom: 10px; margin-bottom: 16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-      <div>
-        <h2 style="margin: 0; font-size:1.25rem;">⚡ Clergy Administration Hub</h2>
-        <div id="signedInUserLabel" style="font-size:0.78rem; color:#475569; margin-top:2px;"></div>
+      <div class="inline-actions">
+        <button type="button" style="background:#3e517a;" onclick="executeMasterSearch()">🔍 Search All Records</button>
+        <button type="button" style="background:#64748b;" onclick="clearMasterSearch()">✖ Clear</button>
       </div>
-      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-        <span id="activeWorkspaceBadge" class="status-pill status-draft">NEW ENTRY</span>
-        <button type="button" style="width:auto; padding:7px 14px; margin:0; background:linear-gradient(135deg,#0284c7,#2563eb); font-size:0.84rem;" onclick="fetchCloudDataOnLoad()">🔄 Sync Now</button>
-        <button type="button" style="width:auto; padding:7px 14px; margin:0; background:linear-gradient(135deg,#0f172a,#334155); font-size:0.84rem;" onclick="handleSheetsLogout()">🚪 Logout</button>
-      </div>
-    </div>
-
-    <div class="stats-summary-grid">
-      <div class="stat-card" onclick="toggleFamilyDirectoryView()">
-        <div class="stat-label">Final Families 🖱️</div>
-        <div id="totalFamiliesCount" class="stat-number">0</div>
-      </div>
-      <div class="stat-card people-card" onclick="togglePeopleDirectoryView()">
-        <div class="stat-label">Final People 🖱️</div>
-        <div id="totalPeopleCount" class="stat-number">0</div>
-      </div>
-      <div class="stat-card draft-card" onclick="showFamilyRecordsByStatus('draft')">
-        <div class="stat-label">Draft Records</div>
-        <div id="draftFamiliesCount" class="stat-number">0</div>
-      </div>
-      <div class="stat-card final-card" onclick="showFamilyRecordsByStatus('final')">
-        <div class="stat-label">Final Records</div>
-        <div id="finalFamiliesCount" class="stat-number">0</div>
-      </div>
-    </div>
-
-    <div id="quickCounterDirectoryView" class="quick-view-panel hidden">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-        <h3 id="directoryPanelTitle" style="margin: 0; color: var(--royal-blue); font-size: 1rem;">📋 Directory List</h3>
-        <button type="button" style="width: auto; padding: 5px 12px; margin: 0; background: #475569;" onclick="closeCounterDirectoryView()">✖ Close</button>
-      </div>
-      <div id="directoryContentList" style="max-height: 300px; overflow-y: auto;"></div>
-    </div>
-
-    <!-- SEARCH + TAMIL VOICE CONTROL -->
-    <div class="panel-box search-box">
-      <label style="color: var(--primary-velvet); font-weight: 800; font-size:0.85rem;">🔎 Master Directory Search + தமிழ் வாய்ஸ் கண்ட்ரோல்</label>
-      <div style="display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap;">
-        <input type="text" id="adminSearchInput" placeholder="Search by names, Tamil/English names, Anbiyam, or card ID..." style="flex:1; min-width:200px;" onkeydown="if(event.key==='Enter') executeMasterSearch()">
-        <button type="button" id="voiceSearchBtn" style="width: auto; padding: 0 16px; background: linear-gradient(135deg,#e11d48,#be123c);" onclick="startTamilVoiceControl()">🎤 தமிழ் Voice</button>
-        <button type="button" style="width: auto; padding: 0 16px; background: linear-gradient(135deg,#2563eb,#1d4ed8);" onclick="executeMasterSearch()">🔍 Search</button>
-      </div>
-      <div class="voice-hint">
-        💡 உதாரணம்: <b>"312-வது ஃபேமிலி ஓபன் பண்ணு"</b> • <b>"510 திற"</b> • <b>"சேவியர்"</b> • <b>"ஆரோக்கியம்"</b> • <b>"செல்வம்"</b>
-      </div>
-      <p id="voiceStatusText" style="font-size:0.8rem; color:#0f172a; font-weight:600; margin:6px 0 0;"></p>
       <div id="searchResults"></div>
     </div>
 
-    <div id="activeCardDisplayZone"></div>
-
-    <!-- DRAFT / FINAL WORKFLOW & PDF EXPORTS -->
-    <div class="panel-box workflow-box">
-      <h2>🗂️ Family Drafts, Final Submissions & PDF Center</h2>
-      <p class="workflow-note">
-        <b>Draft:</b> படங்கள், உறுப்பினர்கள், GPS அனைத்தும் Google Sheets Cloud-இலும் Local cache-இலும் சேமிக்கப்படும்.<br>
-        <b>Final:</b> உறுதிப்படுத்தப்பட்ட பதிவு. மாற்றம் தேவைப்பட்டால் <b>Reopen as Draft</b> செய்து திருத்தி மீண்டும் Final செய்யலாம்.
-      </p>
-      <div class="inline-actions" style="margin-bottom:10px;">
-        <button type="button" style="background:#334155;" onclick="renderWorkflowRecords()">All</button>
-        <button type="button" style="background:#d97706;" onclick="renderWorkflowRecords('draft')">Draft Only</button>
-        <button type="button" style="background:#15803d;" onclick="renderWorkflowRecords('final')">Final Only</button>
+    <!-- Draft / Final directories -->
+    <div class="panel-box" style="border-top-color:#d97706;background:#fffaf0;">
+      <h2>🗂️ Family Directory</h2>
+      <div class="directory-tabs">
+        <button type="button" style="background:#d97706;" onclick="renderWorkflowRecords('draft')">📝 Draft Families</button>
+        <button type="button" style="background:#15803d;" onclick="renderWorkflowRecords('final')">🔒 Final Families</button>
+        <button type="button" style="background:#475569;" onclick="renderWorkflowRecords('all')">All Families</button>
       </div>
       <div id="workflowRecordsList"></div>
+    </div>
 
-      <div class="panel-box" style="margin-top:14px;border-top-color:#2563eb;background:#f8fafc;">
-        <h3 style="margin:0 0 8px;color:#1d4ed8;font-size:1rem;">📄 PDF Export Options (Combined & Individual Family)</h3>
-        <div class="workflow-actions">
-          <button type="button" style="background:linear-gradient(135deg,#d97706,#f59e0b);" onclick="exportFamilyStatusPDF('draft', false)">📄 Draft PDF (All in 1)</button>
-          <button type="button" style="background:linear-gradient(135deg,#b45309,#d97706);" onclick="exportSeparateFamilyPDFs('draft')">🗂️ Draft: Separate Family PDFs</button>
-          <button type="button" style="background:linear-gradient(135deg,#15803d,#16a34a);" onclick="exportFamilyStatusPDF('final', false)">📄 Final PDF (All in 1)</button>
-          <button type="button" style="background:linear-gradient(135deg,#166534,#15803d);" onclick="exportSeparateFamilyPDFs('final')">🗂️ Final: Separate Family PDFs</button>
-        </div>
+    <!-- Combined PDFs only on dashboard -->
+    <div class="panel-box" style="border-top-color:#3e517a;background:#f8fafc;">
+      <h2>📄 Combined PDF Downloads</h2>
+      <div class="workflow-actions">
+        <button type="button" style="background:#d97706;" onclick="exportFamilyStatusPDF('draft', false)">📄 Draft – All in One PDF</button>
+        <button type="button" style="background:#15803d;" onclick="exportFamilyStatusPDF('final', false)">📄 Final – All in One PDF</button>
       </div>
     </div>
 
-    <!-- EVENTS TRACKER -->
-    <div class="panel-box events-box">
-      <h2 style="color: var(--violet-accent); margin-bottom: 8px;">🎉 REMEMBRANCE & EVENTS TRACKER</h2>
-      <div class="form-row">
-        <div class="form-group" style="margin:0;">
-          <label style="color: var(--violet-accent);">Select Month</label>
-          <select id="eventMonthFilter">
-            <option value="">-- All Months --</option>
-            <option value="0">January</option><option value="1">February</option><option value="2">March</option>
-            <option value="3">April</option><option value="4">May</option><option value="5">June</option>
-            <option value="6">July</option><option value="7">August</option><option value="8">September</option>
-            <option value="9">October</option><option value="10">November</option><option value="11">December</option>
-          </select>
-        </div>
-        <div class="form-group" style="margin:0;">
-          <label style="color: var(--violet-accent);">Event Type</label>
-          <select id="eventTypeFilter">
-            <option value="ALL">All Events</option>
-            <option value="BIRTHDAY">🎂 Birthdays</option>
-            <option value="WEDDING">💍 Marriage Anniv.</option>
-            <option value="DEATH">✝ Demise Days</option>
-          </select>
-        </div>
-      </div>
-      <div style="display: flex; gap: 8px; margin-top: 10px; margin-bottom: 10px;">
-        <button type="button" style="background: linear-gradient(135deg,#7c3aed,#9333ea);" onclick="filterParishEvents()">🔍 Filter Events</button>
-        <button type="button" style="background: linear-gradient(135deg,#4f46e5,#6366f1); width: auto; padding: 0 14px; white-space: nowrap;" onclick="filterTodayEvents()">⭐ Today's Events</button>
-      </div>
-      <div id="eventsOutput" style="max-height: 250px; overflow-y: auto;"></div>
+    <div style="margin:14px 0;">
+      <button type="button" style="background:#721c24;padding:15px;font-size:1rem;" onclick="resetForm();document.getElementById('familyRegistrationAnchor').scrollIntoView({behavior:'smooth'});">➕ NEW FAMILY REGISTRATION</button>
     </div>
 
-    <!-- ANALYTICS SCREENER -->
-    <div class="panel-box analytics-box">
-      <h2 style="color: var(--excel-blue); margin-bottom: 8px;">📊 Excel Analytics Screener</h2>
-      <div class="form-row">
-        <div class="form-group" style="margin:0;"><label style="color: var(--excel-blue);">Min Age</label><input type="number" id="analyticsMinAge" placeholder="e.g. 12"></div>
-        <div class="form-group" style="margin:0;"><label style="color: var(--excel-blue);">Max Age</label><input type="number" id="analyticsMaxAge" placeholder="e.g. 30"></div>
-      </div>
-      <div class="form-group" style="margin-top: 10px;">
-        <label style="color: var(--excel-blue);">Filter by Anbiyam Unit (NBM)</label>
-        <input type="text" id="analyticsAnbiyam" placeholder="e.g. Saint Xavier">
-      </div>
-      <button type="button" style="background: linear-gradient(135deg,#0f766e,#0d9488);" onclick="executeExcelScreener()">Run Matrix Categorization</button>
-      <div id="analyticsOutput" style="max-height: 250px; overflow-y: auto; margin-top: 8px;"></div>
-    </div>
+    <!-- FAMILY REGISTRATION FORM: ORIGINAL MARKUP PRESERVED -->
+    <div id="familyRegistrationAnchor"></div>
+    <div id="activeCardDisplayZone"></div>
 
     <!-- 1. FAMILY DETAILS -->
     <h3 class="section-title">🏡 Family Basic Details</h3>
     <div class="form-group">
-      <label>🖼️ Family Photo (Auto-Compressed & Saved to Google Sheets JSON)</label>
+      <label>🖼️ Family Photo (Auto-Compressed on Upload or Paste URL)</label>
       <input type="file" id="familyHeroPhotoInput" accept="image/*" onchange="previewFamilyImage(this)">
       <input type="text" id="familyHeroPhotoUrl" placeholder="Or paste image web link..." style="margin-top: 5px;" onchange="previewFamilyUrlImage(this.value)">
       <img id="familyHeroPhotoPreview" class="family-img-preview" alt="Family Portrait Preview">
@@ -343,9 +256,9 @@ button:hover { transform: translateY(-1px); box-shadow: 0 6px 14px rgba(15, 23, 
 
     <div class="form-row">
       <div class="form-group"><label>Family Card Number</label><input type="text" id="fNo" placeholder="e.g. 107"></div>
-      <div class="form-group"><label>Family Reference ID</label><input type="text" id="famLoginId" placeholder="e.g. MC 107"></div>
+      <div class="form-group"><label>Family User Login ID</label><input type="text" id="famLoginId" placeholder="e.g. MC 107"></div>
       <div class="form-group">
-        <label>Family Reference Note / Code</label>
+        <label>Family Login Password</label>
         <div class="password-wrapper">
           <input type="password" id="famPassword" value="Carmel">
           <span class="toggle-password" onclick="togglePasswordVisibility('famPassword')">👁️</span>
@@ -362,20 +275,20 @@ button:hover { transform: translateY(-1px); box-shadow: 0 6px 14px rgba(15, 23, 
       <label>📍 House Location (GPS Automatic Capture)</label>
       <div style="display: flex; gap: 8px;">
         <input type="text" id="houseLocationUrl" placeholder="Click button to auto-capture GPS location..." readonly>
-        <button type="button" style="width: auto; padding: 0 14px; background: linear-gradient(135deg,#16a34a,#22c55e); white-space: nowrap; margin:0;" onclick="getCurrentGPSLocation()">📍 Get GPS</button>
+        <button type="button" style="width: auto; padding: 0 12px; background: #28a745; white-space: nowrap; margin:0;" onclick="getCurrentGPSLocation()">📍 Get GPS</button>
       </div>
-      <span id="gpsStatus" style="font-size: 0.78rem; color: #475569; margin-top: 4px; display: block;"></span>
+      <span id="gpsStatus" style="font-size: 0.75rem; color: #666; margin-top: 4px; display: block;"></span>
     </div>
 
     <!-- 2. MEMBERS -->
     <h3 class="section-title">👥 Individual Members Details</h3>
-    <div id="membersList" class="member-list"><i style="color:#64748b;">No individuals attached yet.</i></div>
-    <button type="button" style="background: linear-gradient(135deg,#475569,#334155); margin-top: 10px;" onclick="openMemberFormForNew()">➕ Add New Member</button>
+    <div id="membersList" class="member-list"><i style="color:#7f786a;">No individuals attached yet.</i></div>
+    <button type="button" style="background: #51596b; margin-top: 10px;" onclick="openMemberFormForNew()">➕ Add New Member</button>
 
-    <div id="memberForm" class="hidden" style="margin-top:15px; border: 2px solid var(--gold-accent); padding: 15px; border-radius: 12px; background: #fffdf9;">
-      <h4 id="memberFormTitle" style="margin: 0 0 12px 0; color: var(--primary-velvet); font-weight: 800;">👤 Individual Member Profile</h4>
+    <div id="memberForm" class="hidden" style="margin-top:15px; border: 2px solid var(--gold-accent); padding: 15px; border-radius: 10px; background: #fffdf9;">
+      <h4 id="memberFormTitle" style="margin: 0 0 12px 0; color: var(--primary-velvet); font-weight: bold;">👤 Individual Member Profile</h4>
       <div class="form-group">
-        <label>🖼️ Profile Photo (Auto-Compressed)</label>
+        <label>🖼️ Profile Photo (Auto-Compressed on Upload or Paste Link)</label>
         <input type="file" id="memberPhotoInput" accept="image/*" onchange="previewImage(this, 'memberPhotoPreview')">
         <input type="text" id="memberPhotoUrl" placeholder="Or paste photo web link..." style="margin-top: 5px;" onchange="previewUrlImage(this.value, 'memberPhotoPreview')">
         <img id="memberPhotoPreview" class="img-preview" alt="Preview">
@@ -420,58 +333,87 @@ button:hover { transform: translateY(-1px); box-shadow: 0 6px 14px rgba(15, 23, 
           <div class="form-group" style="margin:0;"><label>Demise Place / Cemetery</label><input type="text" id="mDeathPlace"></div>
         </div>
       </div>
-      <button type="button" style="background:linear-gradient(135deg,#15803d,#16a34a);" onclick="saveMemberToTemp()">✓ Save Member & Add to Family List</button>
-      <button type="button" style="background:#64748b; margin-top:6px;" onclick="document.getElementById('memberForm').classList.add('hidden')">Cancel</button>
+      <button type="button" style="background:#15803d;" onclick="saveMemberToTemp()">✓ Save Member & Add to Family List</button>
+      <button type="button" style="background:#64748b; margin-top:5px;" onclick="document.getElementById('memberForm').classList.add('hidden')">Cancel</button>
     </div>
 
     <hr style="margin-top: 25px;">
     <div id="familySaveFeedback" class="workflow-note" style="display:none;"></div>
     <div class="workflow-actions">
-      <button type="button" style="background:linear-gradient(135deg,#d97706,#f59e0b); padding:15px;" onclick="saveFamilyAsDraft()">💾 SAVE FAMILY DRAFT</button>
-      <button type="button" style="background:linear-gradient(135deg,#15803d,#16a34a); padding:15px;" onclick="submitFamilyAsFinal()">🔒 FINAL SUBMISSION</button>
-      <button type="button" style="background:linear-gradient(135deg,#475569,#64748b); padding:15px;" onclick="resetForm()">➕ New Family</button>
+      <button type="button" style="background:#d97706; padding:15px;" onclick="saveFamilyAsDraft()">💾 SAVE FAMILY DRAFT</button>
+      <button type="button" style="background:#15803d; padding:15px;" onclick="submitFamilyAsFinal()">🔒 FINAL SUBMISSION</button>
+      <button type="button" style="background:#64748b; padding:15px;" onclick="resetForm()">➕ New Family</button>
     </div>
 
     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px;">
-      <button type="button" style="background: linear-gradient(135deg,#ea580c,#f97316); padding: 12px; margin: 0;" onclick="exportOfflineDataFile()">📤 Export Backup (.json)</button>
-      <button type="button" style="background: linear-gradient(135deg,#7c3aed,#9333ea); padding: 12px; margin: 0;" onclick="document.getElementById('importFileInput').click()">📥 Import Backup (.json)</button>
+      <button type="button" style="background: #e67e22; padding: 12px; margin: 0;" onclick="exportOfflineDataFile()">📤 Export Backup (.json)</button>
+      <button type="button" style="background: #8e44ad; padding: 12px; margin: 0;" onclick="document.getElementById('importFileInput').click()">📥 Import Backup (.json)</button>
       <input type="file" id="importFileInput" class="hidden" accept=".json,application/json" onchange="importOfflineDataFile(event)">
     </div>
+    <!-- EVENTS TRACKER -->
+    <div class="panel-box events-box">
+      <h2 style="color: #8e44ad; margin-bottom: 8px;">🎉 REMEMBRANCE & EVENTS TRACKER</h2>
+      <div class="form-row">
+        <div class="form-group" style="margin:0;">
+          <label style="color: #8e44ad;">Select Month</label>
+          <select id="eventMonthFilter">
+            <option value="">-- All Months --</option>
+            <option value="0">January</option><option value="1">February</option><option value="2">March</option>
+            <option value="3">April</option><option value="4">May</option><option value="5">June</option>
+            <option value="6">July</option><option value="7">August</option><option value="8">September</option>
+            <option value="9">October</option><option value="10">November</option><option value="11">December</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin:0;">
+          <label style="color: #8e44ad;">Event Type</label>
+          <select id="eventTypeFilter">
+            <option value="ALL">All Events</option>
+            <option value="BIRTHDAY">🎂 Birthdays</option>
+            <option value="WEDDING">💍 Marriage Anniv.</option>
+            <option value="DEATH">✝ Demise Days</option>
+          </select>
+        </div>
+      </div>
+      <div style="display: flex; gap: 8px; margin-top: 10px; margin-bottom: 10px;">
+        <button type="button" style="background: #8e44ad;" onclick="filterParishEvents()">🔍 Filter Events</button>
+        <button type="button" style="background: #6c5ce7; width: auto; padding: 0 12px; white-space: nowrap;" onclick="filterTodayEvents()">⭐ Today's Events</button>
+      </div>
+      <div id="eventsOutput" style="max-height: 250px; overflow-y: auto;"></div>
+    </div>
+
+    <!-- ANALYTICS SCREENER -->
+    <div class="panel-box analytics-box">
+      <h2 style="color: var(--excel-blue); margin-bottom: 8px;">📊 Excel Analytics Screener</h2>
+      <div class="form-row">
+        <div class="form-group" style="margin:0;"><label style="color: var(--excel-blue);">Min Age</label><input type="number" id="analyticsMinAge" placeholder="e.g. 12"></div>
+        <div class="form-group" style="margin:0;"><label style="color: var(--excel-blue);">Max Age</label><input type="number" id="analyticsMaxAge" placeholder="e.g. 30"></div>
+      </div>
+      <div class="form-group" style="margin-top: 10px;">
+        <label style="color: var(--excel-blue);">Filter by Anbiyam Unit (NBM)</label>
+        <input type="text" id="analyticsAnbiyam" placeholder="e.g. Saint Xavier">
+      </div>
+      <button type="button" style="background: var(--excel-blue);" onclick="executeExcelScreener()">Run Matrix Categorization</button>
+      <div id="analyticsOutput" style="max-height: 250px; overflow-y: auto; margin-top: 8px;"></div>
+    </div>
+
+    <button type="button" style="background:#2d2d2d;margin-top:12px;" onclick="location.reload()">🚪 Secure Exit Dashboard</button>
   </div>
+
+
 </div>
 
 <script>
-const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyTfGO3cD0jbQvuaMjMNL9zpviewQdLdOXW7k7T2CqwF-9NL8N8ooZ4c4xHiie5HSEgBw/exec";
-const STORAGE_KEY = "OLMC_Parish_Local_Database";
-const SESSION_KEY = "OLMC_Parish_Session_Email";
-
-const TAMIL_NAME_ALIASES = {
-  'சேவியர்': ['xavier', 'savier', 'fr xavier'],
-  'பிரான்சிஸ்': ['francis', 'fr francis'],
-  'ஜோசப்': ['joseph', 'joe'],
-  'அந்தோணி': ['antony', 'anthony'],
-  'மேரி': ['mary', 'maria'],
-  'ஆரோக்கியம்': ['arockiam', 'arokiasamy', 'arokya'],
-  'செல்வம்': ['selvam', 'selvan'],
-  'பவுல்': ['paul'],
-  'பீட்டர்': ['peter'],
-  'ஜான்': ['john'],
-  'தாமஸ்': ['thomas'],
-  'ராயப்பன்': ['rayappan'],
-  'மரியாள்': ['mariyal', 'mary']
-};
+const CLOUD_API_GATEWAY_URL = "https://script.google.com/macros/s/AKfycbyD0El2Hgn6QuN1M4kQOivGYUNy6tlf0-KScD1KEa0SOPsRIYeyeQ5B4UAprQq5a16NBg/exec";
+const STORAGE_KEY = 'OLMC_Parish_Local_Database';
 
 let masterDatabaseFile = {};
 let tempFamily = { members: [] };
-let temporaryMemberPhotoPath = "";
-let temporaryMemberPhotoPreviewData = "";
-let temporaryFamilyPhotoPath = "";
-let temporaryFamilyPhotoPreviewData = "";
+let temporaryMemberPhotoBase64 = "";
+let temporaryFamilyPhotoBase64 = "";
 let editingMemberIndex = -1;
 let currentEditingKey = null;
 let currentRecordStatus = "new";
 let currentWorkflowFilter = null;
-let currentSessionUser = null;
 
 function escapeHtml(value) {
   return String(value == null ? '' : value).replace(/[&<>"']/g, ch => ({
@@ -504,141 +446,236 @@ function parseDateParts(dateStr) {
   return { year: Number(m[1]), month: Number(m[2]) - 1, day: Number(m[3]) };
 }
 
+
+// Local family metadata is kept in localStorage. Large photo data is kept in IndexedDB.
+const IMAGE_DB_NAME = 'OLMC_Parish_ImageCache';
+const IMAGE_STORE_NAME = 'photos';
+
+function openImageDB() {
+  return new Promise((resolve, reject) => {
+    if (!('indexedDB' in window)) return reject(new Error('IndexedDB not supported'));
+    const request = indexedDB.open(IMAGE_DB_NAME, 1);
+    request.onupgradeneeded = () => {
+      const db = request.result;
+      if (!db.objectStoreNames.contains(IMAGE_STORE_NAME)) db.createObjectStore(IMAGE_STORE_NAME);
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+}
+async function imageDBPut(key, value) {
+  const db = await openImageDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(IMAGE_STORE_NAME, 'readwrite');
+    tx.objectStore(IMAGE_STORE_NAME).put(value, key);
+    tx.oncomplete = () => { db.close(); resolve(); };
+    tx.onerror = () => { db.close(); reject(tx.error); };
+  });
+}
+async function imageDBGet(key) {
+  const db = await openImageDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(IMAGE_STORE_NAME, 'readonly');
+    const req = tx.objectStore(IMAGE_STORE_NAME).get(key);
+    req.onsuccess = () => resolve(req.result || '');
+    req.onerror = () => reject(req.error);
+    tx.oncomplete = () => db.close();
+  });
+}
+async function imageDBDelete(key) {
+  try {
+    const db = await openImageDB();
+    return new Promise(resolve => {
+      const tx = db.transaction(IMAGE_STORE_NAME, 'readwrite');
+      tx.objectStore(IMAGE_STORE_NAME).delete(key);
+      tx.oncomplete = () => { db.close(); resolve(); };
+      tx.onerror = () => { db.close(); resolve(); };
+    });
+  } catch (e) {}
+}
+function isInlineImage(value) {
+  return typeof value === 'string' && value.toLowerCase().startsWith('data:image/');
+}
 function saveLocalDatabase() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(masterDatabaseFile));
-  } catch (e) {
-    console.warn('Local cache quota exceeded:', e);
-  }
-}
-
-async function resolvePhotoUrl(value) {
-  return value || '';
-}
-
-// --- GOOGLE SHEETS SESSION ---
-async function handleSheetsLogin() {
-  const email = document.getElementById('authEmail').value.trim() || 'xavier1ocd@gmail.com';
-  const btn = document.getElementById('loginBtn');
-  btn.disabled = true;
-  btn.innerText = 'Signing in...';
-  try {
-    localStorage.setItem(SESSION_KEY, email);
-    await enterDashboard({ email });
-  } finally {
-    btn.disabled = false;
-    btn.innerText = 'Sign In to Registry';
-  }
-}
-
-async function handleSheetsLogout() {
-  localStorage.removeItem(SESSION_KEY);
-  currentSessionUser = null;
-  document.getElementById('adminDashboard').classList.add('hidden');
-  document.getElementById('loginScreen').classList.remove('hidden');
-}
-
-async function enterDashboard(user) {
-  currentSessionUser = user;
-  document.getElementById('loginScreen').classList.add('hidden');
-  document.getElementById('adminDashboard').classList.remove('hidden');
-  document.getElementById('signedInUserLabel').innerText = `Signed in as: ${user.email}`;
-  updateParishDashboardCounters();
-  renderWorkflowRecords();
-  updateWorkspaceBadge();
-  await fetchCloudDataOnLoad();
-}
-
-window.addEventListener('DOMContentLoaded', async () => {
-  const localData = localStorage.getItem(STORAGE_KEY);
-  if (localData) {
-    try {
-      masterDatabaseFile = JSON.parse(localData) || {};
-    } catch (e) {
-      masterDatabaseFile = {};
+  const safeCopy = JSON.parse(JSON.stringify(masterDatabaseFile));
+  const pendingWrites = [];
+  Object.entries(safeCopy).forEach(([key, family]) => {
+    if (!family || family._deleted) return;
+    if (isInlineImage(family.familyPhoto)) {
+      const imageKey = `${key}::family`;
+      pendingWrites.push(imageDBPut(imageKey, family.familyPhoto));
+      family.familyPhoto = `idb-image:${imageKey}`;
     }
-  }
-
-  const savedEmail = localStorage.getItem(SESSION_KEY);
-  if (savedEmail) {
-    await enterDashboard({ email: savedEmail });
-  }
-});
-
-// --- CLOUD SYNC (Google Sheets Apps Script) ---
-async function fetchCloudDataOnLoad() {
-  const statusText = document.getElementById('storageStatusText');
-  if (statusText) {
-    statusText.innerText = "⏳ Google Sheets-லிருந்து தரவுகள் புதுப்பிக்கப்படுகின்றன...";
-    statusText.style.color = "#d97706";
-  }
-
-  try {
-    const res = await fetch(`${APPS_SCRIPT_URL}?t=${Date.now()}`, {
-      method: 'GET',
-      cache: 'no-store'
+    if (Array.isArray(family.members)) {
+      family.members.forEach((member, index) => {
+        if (member && isInlineImage(member.photo)) {
+          const imageKey = `${key}::member:${index}`;
+          pendingWrites.push(imageDBPut(imageKey, member.photo));
+          member.photo = `idb-image:${imageKey}`;
+        }
+      });
+    }
+  });
+  // Save small records in localStorage; image bytes never go into localStorage.
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(safeCopy));
+  return Promise.all(pendingWrites);
+}
+async function restoreLocalImages() {
+  const tasks = [];
+  for (const [key, family] of Object.entries(masterDatabaseFile)) {
+    if (!family || family._deleted) continue;
+    if (typeof family.familyPhoto === 'string' && family.familyPhoto.startsWith('idb-image:')) {
+      const imageKey = family.familyPhoto.slice('idb-image:'.length);
+      tasks.push(imageDBGet(imageKey).then(value => { if (value) family.familyPhoto = value; }));
+    }
+    normalizeMembers(family).forEach((member, index) => {
+      if (member && typeof member.photo === 'string' && member.photo.startsWith('idb-image:')) {
+        const imageKey = member.photo.slice('idb-image:'.length);
+        tasks.push(imageDBGet(imageKey).then(value => { if (value) member.photo = value; }));
+      }
     });
-    const json = await res.json();
-    if (!json.ok) throw new Error(json.error || 'Sheets fetch failed');
-
-    const nextDb = {};
-    (json.rows || []).forEach(row => {
-      const fam = (row.data && typeof row.data === 'object') ? { ...row.data } : {};
-      const fNo = String(fam.fNo || row.card_no || '').trim();
-      if (!fNo) return;
-      fam.fNo = fNo;
-      fam.status = row.status === 'draft' ? 'draft' : 'final';
-      fam.updatedAt = row.updated_at || fam.updatedAt || new Date().toISOString();
-      fam.members = normalizeMembers(fam);
-      nextDb['church_family_' + fNo] = fam;
-    });
-
-    masterDatabaseFile = nextDb;
-    saveLocalDatabase();
-    updateParishDashboardCounters();
-    renderWorkflowRecords(currentWorkflowFilter);
-
-    if (statusText) {
-      const count = Object.keys(masterDatabaseFile).length;
-      statusText.innerText = `✅ Google Sheets Cloud புதுப்பிக்கப்பட்டது (${count} பதிவுகள்).`;
-      statusText.style.color = "#16a34a";
-    }
-  } catch (err) {
-    if (statusText) {
-      statusText.innerText = `⚠️ Cloud sync error: ${err.message} (Local cache காட்டப்படுகிறது)`;
-      statusText.style.color = "#dc2626";
-    }
   }
+  await Promise.all(tasks);
+}
+async function clearImageCacheForFamily(key, family) {
+  await imageDBDelete(`${key}::family`);
+  normalizeMembers(family).forEach((_, index) => imageDBDelete(`${key}::member:${index}`));
 }
 
-async function upsertRecordToSupabase(familyObject, status) {
+function syncFamilyToCloud(familyObject) {
+  if (!CLOUD_API_GATEWAY_URL || !navigator.onLine) return;
+  const isDeleted = familyObject.status === 'deleted' || familyObject._deleted === true;
   const payload = {
-    action: 'upsert',
-    card_no: String(familyObject.fNo).trim(),
-    status: status === 'draft' ? 'draft' : 'final',
+    action: isDeleted ? 'delete' : 'upsert',
+    card_no: String(familyObject.fNo || '').trim(),
+    status: isDeleted ? 'deleted' : getFamilyStatus(familyObject),
     updated_at: familyObject.updatedAt || new Date().toISOString(),
-    data: familyObject
+    data: isDeleted ? {} : familyObject
   };
-  const res = await fetch(APPS_SCRIPT_URL, {
+  return fetch(CLOUD_API_GATEWAY_URL, {
     method: 'POST',
+    mode: 'no-cors',
+    credentials: 'include',
     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
     body: JSON.stringify(payload)
+  }).then(() => {
+    const s = document.getElementById('cloudSyncStatus');
+    if (s) s.textContent = '☁️ Cloud-க்கு அனுப்பப்பட்டது; உறுதிப்படுத்த Sync நடைபெறுகிறது...';
+    if (window.__olmcSyncRefreshTimer) clearTimeout(window.__olmcSyncRefreshTimer);
+    window.__olmcSyncRefreshTimer = setTimeout(() => fetchCloudDataOnLoad(), 2200);
+  }).catch(err => {
+    console.error('Cloud Sync Error:', err);
+    const s = document.getElementById('cloudSyncStatus');
+    if (s) s.textContent = '⚠️ Cloud Sync நிலுவையில் உள்ளது. இணையம் கிடைத்ததும் மீண்டும் முயற்சிக்கும்.';
   });
-  const json = await res.json();
-  if (!json.ok) throw new Error(json.error || 'Sheets save failed');
+}
+async function syncPendingRecords() {
+  if (window.__olmcSyncQueueRunning || !navigator.onLine) return;
+  window.__olmcSyncQueueRunning = true;
+  try {
+    const queue = Object.values(masterDatabaseFile).filter(f => f && f._syncPending && f.fNo);
+    for (const family of queue) {
+      try { await syncFamilyToCloud(family); } catch (e) { console.warn('Pending sync failed:', e); }
+      await new Promise(resolve => setTimeout(resolve, 500));
+    }
+  } finally {
+    window.__olmcSyncQueueRunning = false;
+  }
 }
 
-async function deleteRecordFromSupabase(cardNo) {
-  const res = await fetch(APPS_SCRIPT_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify({ action: 'delete', card_no: String(cardNo).trim() })
-  });
-  const json = await res.json();
-  if (!json.ok) throw new Error(json.error || 'Sheets delete failed');
+async function initializeParishApp() {
+  try {
+    const localData = localStorage.getItem(STORAGE_KEY);
+    if (localData) {
+      masterDatabaseFile = JSON.parse(localData) || {};
+      await restoreLocalImages();
+      // Existing local records are reconciled with Cloud; only records absent/newer locally are uploaded.
+      Object.values(masterDatabaseFile).forEach(f => { if (f && f.fNo) f._syncPending = true; });
+      // Migrate old Base64 photos out of localStorage into IndexedDB.
+      await saveLocalDatabase();
+    }
+  } catch (e) {
+    console.warn('Local database load/migration:', e);
+    const status = document.getElementById('storageStatusText');
+    if (status) status.textContent = 'Local பதிவுகளைப் படிக்க முடியவில்லை. Backup கோப்பை பாதுகாப்பாக வைத்திருக்கவும்.';
+  }
+  updateParishDashboardCounters();
+  await fetchCloudDataOnLoad();
+  startCloudPolling();
+  renderWorkflowRecords(currentWorkflowFilter || 'all');
+  updateWorkspaceBadge();
 }
+window.addEventListener('DOMContentLoaded', initializeParishApp);
 
-// --- IMAGE COMPRESSION & PREVIEW ---
+async function fetchCloudDataOnLoad() {
+  const statusText = document.getElementById('storageStatusText');
+  const cloudStatus = document.getElementById('cloudSyncStatus');
+  if (statusText) statusText.innerText = '⏳ Cloud-லிருந்து தரவுகள் புதுப்பிக்கப்படுகின்றன...';
+  if (cloudStatus) cloudStatus.textContent = '🔄 Cloud Sync நடைபெறுகிறது...';
+  if (!navigator.onLine) {
+    if (cloudStatus) cloudStatus.textContent = '📴 Offline – உள்ளூர் பதிவுகள் பயன்படுத்தப்படுகின்றன.';
+    if (statusText) statusText.innerText = '📴 இணைய இணைப்பு இல்லை. Local பதிவுகள் கிடைக்கின்றன.';
+    return;
+  }
+  try {
+    const response = await fetch(CLOUD_API_GATEWAY_URL, { cache: 'no-store', credentials: 'include' });
+    if (!response.ok) throw new Error('Cloud HTTP ' + response.status);
+    const cloudData = await response.json();
+    if (!cloudData || cloudData.ok !== true || !Array.isArray(cloudData.rows)) {
+      throw new Error('Unexpected Cloud API response. புதிய Code.gs deploy செய்யப்பட்டுள்ளதா?');
+    }
+    const merged = { ...masterDatabaseFile };
+    for (const row of cloudData.rows) {
+      if (!row || !row.card_no) continue;
+      const key = 'church_family_' + String(row.card_no).trim();
+      const cloudFamily = row.data && typeof row.data === 'object' ? row.data : {};
+      cloudFamily.fNo = String(row.card_no);
+      cloudFamily.status = row.status === 'draft' ? 'draft' : (row.status === 'deleted' ? 'deleted' : 'final');
+      cloudFamily.updatedAt = row.updated_at || cloudFamily.updatedAt || new Date().toISOString();
+      cloudFamily._syncPending = false;
+      if (row.status === 'deleted') cloudFamily._deleted = true;
+      else cloudFamily._deleted = false;
+      const localFamily = merged[key];
+      const cloudTime = Date.parse(cloudFamily.updatedAt || 0) || 0;
+      const localTime = Date.parse((localFamily && localFamily.updatedAt) || 0) || 0;
+      if (!localFamily || cloudTime >= localTime) {
+        merged[key] = cloudFamily;
+        if (!cloudFamily._deleted) await clearImageCacheForFamily(key, cloudFamily);
+      }
+    }
+    masterDatabaseFile = merged;
+    await saveLocalDatabase();
+    updateParishDashboardCounters();
+    renderWorkflowRecords(currentWorkflowFilter || 'all');
+    if (statusText) {
+      const count = Object.values(masterDatabaseFile).filter(f => f && !f._deleted).length;
+      statusText.innerText = `✅ Cloud Sync முடிந்தது (${count} குடும்பப் பதிவுகள்).`;
+      statusText.style.color = '#16a34a';
+    }
+    if (cloudStatus) cloudStatus.textContent = '☁️ Cloud Sync: Connected · ' + new Date().toLocaleTimeString();
+    syncPendingRecords();
+  } catch (error) {
+    console.error('Cloud fetch error:', error);
+    if (cloudStatus) cloudStatus.textContent = '⚠️ Cloud இணைப்பு உறுதிப்படுத்தப்படவில்லை. Code.gs / Deployment சரிபார்க்கவும்.';
+    if (statusText) {
+      statusText.innerText = '📱 Local பதிவுகள் பாதுகாப்பாக உள்ளன; Cloud Sync நிலுவையில் உள்ளது.';
+      statusText.style.color = '#b45309';
+    }
+  }
+}
+function startCloudPolling() {
+  if (window.__olmcCloudPoll) clearInterval(window.__olmcCloudPoll);
+  window.__olmcCloudPoll = setInterval(() => {
+    if (document.visibilityState === 'visible' && navigator.onLine &&
+        !document.getElementById('adminDashboard').classList.contains('hidden')) {
+      fetchCloudDataOnLoad();
+    }
+  }, 20000);
+}
+window.addEventListener('online', () => {
+  if (!document.getElementById('adminDashboard').classList.contains('hidden')) fetchCloudDataOnLoad();
+});
+
 function compressImageFile(file, maxWidth, quality, callback) {
   const reader = new FileReader();
   reader.onload = function(e) {
@@ -660,48 +697,45 @@ function compressImageFile(file, maxWidth, quality, callback) {
 function previewFamilyImage(uploader) {
   const file = uploader.files && uploader.files[0];
   if (!file) return;
-  compressImageFile(file, 700, 0.65, dataUrl => {
-    temporaryFamilyPhotoPreviewData = dataUrl;
-    temporaryFamilyPhotoPath = "";
+  document.getElementById('familyHeroPhotoUrl').value = '';
+  compressImageFile(file, 900, 0.72, dataUrl => {
+    temporaryFamilyPhotoBase64 = dataUrl;
     const prev = document.getElementById('familyHeroPhotoPreview');
     prev.src = dataUrl;
     prev.style.display = 'block';
   });
 }
 
-async function previewFamilyUrlImage(url) {
+function previewFamilyUrlImage(url) {
   const prev = document.getElementById('familyHeroPhotoPreview');
-  const trimmed = (url || '').trim();
-  if (!trimmed) return;
-  temporaryFamilyPhotoPreviewData = "";
-  temporaryFamilyPhotoPath = trimmed;
-  prev.src = trimmed;
-  prev.style.display = 'block';
+  if (url.trim()) {
+    temporaryFamilyPhotoBase64 = '';
+    prev.src = url.trim();
+    prev.style.display = 'block';
+  }
 }
 
 function previewImage(uploader, targetId) {
   const file = uploader.files && uploader.files[0];
   if (!file) return;
-  compressImageFile(file, 360, 0.65, dataUrl => {
-    temporaryMemberPhotoPreviewData = dataUrl;
-    temporaryMemberPhotoPath = "";
+  document.getElementById('memberPhotoUrl').value = '';
+  compressImageFile(file, 450, 0.72, dataUrl => {
+    temporaryMemberPhotoBase64 = dataUrl;
     const prev = document.getElementById(targetId);
     prev.src = dataUrl;
     prev.style.display = 'block';
   });
 }
 
-async function previewUrlImage(url, targetId) {
+function previewUrlImage(url, targetId) {
   const prev = document.getElementById(targetId);
-  const trimmed = (url || '').trim();
-  if (!trimmed) return;
-  temporaryMemberPhotoPreviewData = "";
-  temporaryMemberPhotoPath = trimmed;
-  prev.src = trimmed;
-  prev.style.display = 'block';
+  if (url.trim()) {
+    temporaryMemberPhotoBase64 = '';
+    prev.src = url.trim();
+    prev.style.display = 'block';
+  }
 }
 
-// --- GPS & AGE ---
 function getCurrentGPSLocation() {
   const statusText = document.getElementById('gpsStatus');
   const inputField = document.getElementById('houseLocationUrl');
@@ -766,24 +800,25 @@ function showFamilySaveFeedback(message, color) {
 }
 
 function updateParishDashboardCounters() {
-  let totalFamilies = 0, totalPeople = 0, draftCount = 0, finalCount = 0;
+  let draftFamilies = 0, finalFamilies = 0, draftPeople = 0, finalPeople = 0;
   Object.values(masterDatabaseFile).forEach(family => {
     if (!family || family._deleted) return;
+    const count = normalizeMembers(family).length;
     if (getFamilyStatus(family) === 'draft') {
-      draftCount++;
-      return;
+      draftFamilies++;
+      draftPeople += count;
+    } else {
+      finalFamilies++;
+      finalPeople += count;
     }
-    finalCount++;
-    totalFamilies++;
-    totalPeople += normalizeMembers(family).length;
   });
-  document.getElementById('totalFamiliesCount').innerText = totalFamilies;
-  document.getElementById('totalPeopleCount').innerText = totalPeople;
-  document.getElementById('draftFamiliesCount').innerText = draftCount;
-  document.getElementById('finalFamiliesCount').innerText = finalCount;
+  document.getElementById('draftFamiliesCount').innerText = draftFamilies;
+  document.getElementById('finalFamiliesCount').innerText = finalFamilies;
+  document.getElementById('draftPeopleCount').innerText = draftPeople;
+  document.getElementById('finalPeopleCount').innerText = finalPeople;
 }
 
-async function collectFamilyFormData() {
+function collectFamilyFormData() {
   const serialNo = document.getElementById('fNo').value.trim();
   if (!serialNo) { alert('Family Card Number அவசியம்.'); return null; }
   const existing = currentEditingKey && masterDatabaseFile[currentEditingKey] ? masterDatabaseFile[currentEditingKey] : {};
@@ -800,18 +835,12 @@ async function collectFamilyFormData() {
       return null;
     }
     if (confirm('இந்த எண்ணில் காலியான பதிவு உள்ளது. அதைத் திறந்து தொடரவா?')) {
-      await loadFamilyIntoWorkspace(newKey, true);
+      loadFamilyIntoWorkspace(newKey, true);
     }
     return null;
   }
-
-  const familyPhoto = temporaryFamilyPhotoPreviewData ||
-    document.getElementById('familyHeroPhotoUrl').value.trim() ||
-    temporaryFamilyPhotoPath ||
-    existing.familyPhoto || '';
-
-  const members = JSON.parse(JSON.stringify(tempFamily.members || []));
-
+  const photoUrlInput = document.getElementById('familyHeroPhotoUrl').value.trim();
+  const familyPhoto = photoUrlInput || temporaryFamilyPhotoBase64 || existing.familyPhoto || '';
   return {
     ...existing,
     fNo: serialNo,
@@ -821,113 +850,121 @@ async function collectFamilyFormData() {
     address: document.getElementById('address').value.trim(),
     locationUrl: document.getElementById('houseLocationUrl').value.trim(),
     familyPhoto,
-    members
+    members: JSON.parse(JSON.stringify(tempFamily.members || []))
   };
 }
 
-async function persistFamilyRecord(familyObject, status) {
+function persistFamilyRecord(familyObject, status, syncCloud) {
   const key = 'church_family_' + familyObject.fNo;
   const now = new Date().toISOString();
   familyObject.status = status;
   familyObject.updatedAt = now;
+  familyObject._syncPending = true;
   if (!familyObject.createdAt) familyObject.createdAt = now;
   delete familyObject._deleted;
-
-  await upsertRecordToSupabase(familyObject, status);
-
   masterDatabaseFile[key] = familyObject;
-  saveLocalDatabase();
+  try {
+    saveLocalDatabase().catch(err => console.error('IndexedDB photo save failed:', err));
+  } catch (e) {
+    alert('⚠️ Local Storage எழுத முடியவில்லை. Backup Export செய்து Browser Storage அனுமதியைச் சரிபார்க்கவும்.');
+    return null;
+  }
+  if (syncCloud) syncFamilyToCloud(familyObject);
   updateParishDashboardCounters();
   renderWorkflowRecords(currentWorkflowFilter);
   return key;
 }
 
-async function saveFamilyAsDraft() {
+function saveFamilyAsDraft() {
   if (currentRecordStatus === 'final') {
-    return alert('Final பதிவை நேரடியாக Draft-ஆகச் சேமிக்க முடியாது. முதலில் Reopen as Draft செய்யவும்.');
+    return alert('Final பதிவை நேரடியாக Draft-ஆகச் சேமிக்க முடியாது. முதலில் Admin மூலம் Reopen as Draft செய்யவும்.');
   }
-  try {
-    const familyObject = await collectFamilyFormData();
-    if (!familyObject) return;
-    const key = await persistFamilyRecord(familyObject, 'draft');
-    currentEditingKey = key;
-    currentRecordStatus = 'draft';
-    temporaryFamilyPhotoPreviewData = "";
-    temporaryFamilyPhotoPath = familyObject.familyPhoto || "";
-    updateWorkspaceBadge();
-    await generateVisualDisplayBox(masterDatabaseFile[key], 'activeCardDisplayZone', key);
-    showFamilySaveFeedback(`✅ Draft Google Sheets-இல் சேமிக்கப்பட்டது (Card #${escapeHtml(familyObject.fNo)}, ${familyObject.members.length} உறுப்பினர்கள்).`);
-    alert(`✅ Draft சேமிக்கப்பட்டது! Card #${familyObject.fNo}`);
-  } catch (err) {
-    alert('❌ Draft சேமிப்பதில் பிழை: ' + err.message);
-  }
+  const familyObject = collectFamilyFormData();
+  if (!familyObject) return;
+  const key = persistFamilyRecord(familyObject, 'draft', true);
+  if (!key) return;
+  currentEditingKey = key;
+  currentRecordStatus = 'draft';
+  updateWorkspaceBadge();
+  generateVisualDisplayBox(masterDatabaseFile[key], 'activeCardDisplayZone', key);
+  showFamilySaveFeedback(`✅ Draft சேமிக்கப்பட்டது & Cloud-க்கு அனுப்பப்பட்டது (Card #${escapeHtml(familyObject.fNo)}, படங்கள் & ${familyObject.members.length} உறுப்பினர்கள் உட்பட).`);
+  alert(`✅ Draft சேமிக்கப்பட்டது! Card #${familyObject.fNo}`);
 }
 
-async function submitFamilyAsFinal() {
-  try {
-    const familyObject = await collectFamilyFormData();
-    if (!familyObject) return;
-    if (!confirm('இந்தக் குடும்பப் பதிவை Final Submission ஆக உறுதிப்படுத்தவா?')) return;
-    const key = await persistFamilyRecord(familyObject, 'final');
-    currentEditingKey = key;
-    currentRecordStatus = 'final';
-    updateWorkspaceBadge();
-    await generateVisualDisplayBox(masterDatabaseFile[key], 'activeCardDisplayZone', key);
-    alert('🔒 Final Submission Google Sheets-இல் சேமிக்கப்பட்டது.');
-    resetForm();
-  } catch (err) {
-    alert('❌ Final Submission பிழை: ' + err.message);
-  }
+function submitFamilyAsFinal() {
+  const familyObject = collectFamilyFormData();
+  if (!familyObject) return;
+  if (!confirm('இந்தக் குடும்பப் பதிவை Final Submission ஆக உறுதிப்படுத்தவா?')) return;
+  const key = persistFamilyRecord(familyObject, 'final', true);
+  if (!key) return;
+  currentEditingKey = key;
+  currentRecordStatus = 'final';
+  updateWorkspaceBadge();
+  generateVisualDisplayBox(masterDatabaseFile[key], 'activeCardDisplayZone', key);
+  alert('🔒 Final Submission முடிந்தது மற்றும் Cloud-க்கு அனுப்பப்பட்டது.');
+  resetForm();
 }
 
-async function reopenFinalAsDraft(key) {
+function reopenFinalAsDraft(key) {
   const family = masterDatabaseFile[key];
   if (!family || getFamilyStatus(family) !== 'final') return;
   if (!confirm(`Family Card #${family.fNo} பதிவை மீண்டும் Draft-க்கு மாற்றவா?`)) return;
-  try {
-    family.status = 'draft';
-    family.updatedAt = new Date().toISOString();
-    await upsertRecordToSupabase(family, 'draft');
-    masterDatabaseFile[key] = family;
-    saveLocalDatabase();
-    updateParishDashboardCounters();
-    renderWorkflowRecords(currentWorkflowFilter);
-    await loadFamilyIntoWorkspace(key, true);
-    alert('↩ பதிவு Draft-க்கு மாற்றப்பட்டது.');
-  } catch (err) {
-    alert('❌ மாற்ற முடியவில்லை: ' + err.message);
-  }
+  family.status = 'draft';
+  family.updatedAt = new Date().toISOString();
+  family._syncPending = true;
+  masterDatabaseFile[key] = family;
+  saveLocalDatabase().catch(err => console.error('Local save failed:', err));
+  syncFamilyToCloud(family);
+  updateParishDashboardCounters();
+  renderWorkflowRecords(currentWorkflowFilter);
+  loadFamilyIntoWorkspace(key, true);
+  alert('↩ பதிவு Draft-க்கு மாற்றப்பட்டது. இப்போது திருத்தி மீண்டும் Final Submission செய்யலாம்.');
 }
 
 function renderWorkflowRecords(statusFilter) {
-  if (statusFilter !== undefined) currentWorkflowFilter = statusFilter || null;
+  if (statusFilter !== undefined) currentWorkflowFilter = (statusFilter === 'all' || !statusFilter) ? null : statusFilter;
   const out = document.getElementById('workflowRecordsList');
   if (!out) return;
   const rows = Object.entries(masterDatabaseFile)
     .filter(([, f]) => f && !f._deleted && (!currentWorkflowFilter || getFamilyStatus(f) === currentWorkflowFilter))
     .sort((a, b) => String(a[1].fNo || '').localeCompare(String(b[1].fNo || ''), undefined, { numeric: true }));
-
   if (!rows.length) {
-    out.innerHTML = '<p style="color:#64748b;font-size:.85rem;">இந்தப் பிரிவில் பதிவுகள் இல்லை.</p>';
+    out.innerHTML = '<p style="color:#64748b;font-size:.85rem;">இந்தப் பிரிவில் குடும்பப் பதிவுகள் இல்லை.</p>';
     return;
   }
   out.innerHTML = rows.map(([key, f]) => {
     const status = getFamilyStatus(f);
     const membersCount = normalizeMembers(f).length;
     return `<div class="analytics-result-row" style="border-left-color:${status === 'draft' ? '#d97706' : '#16a34a'}">
-      <b>Family Card #${escapeHtml(f.fNo)}</b> — ${escapeHtml(f.anbiyam || 'No Anbiyam')} (Members: ${membersCount})
+      <b>Family Card #${escapeHtml(f.fNo)}</b> — ${escapeHtml(f.anbiyam || 'No Anbiyam')}
       <span class="status-pill ${status === 'draft' ? 'status-draft' : 'status-final'}">${status.toUpperCase()}</span>
+      <div style="font-size:.78rem;color:#475569;margin-top:4px;">உறுப்பினர்கள்: <b>${membersCount}</b> · ${escapeHtml(f.address || '')}</div>
       <div class="inline-actions">
-        <button type="button" style="background:#2563eb" onclick="loadFamilyIntoWorkspace('${key}')">${status === 'draft' ? '✏️ Open Draft' : '👁️ View Final'}</button>
-        <button type="button" style="background:#b91c1c" onclick="exportSingleFamilyPDF('${key}')">📄 This Family PDF</button>
+        <button type="button" style="background:#3e517a" onclick="loadFamilyIntoWorkspace('${key}')">${status === 'draft' ? '✏️ Open Draft' : '👁️ View Final'}</button>
         ${status === 'final' ? `<button type="button" style="background:#d97706" onclick="reopenFinalAsDraft('${key}')">↩ Reopen as Draft</button>` : ''}
-        <button type="button" style="background:#dc3545" onclick="deleteEntireFamilyRecord('${key}', '${escapeHtml(f.fNo)}')">🗑️ Delete</button>
       </div>
     </div>`;
   }).join('');
 }
-
 function showFamilyRecordsByStatus(status) { renderWorkflowRecords(status); }
+function showPeopleByStatus(status) {
+  const all = [];
+  Object.values(masterDatabaseFile).forEach(family => {
+    if (!family || family._deleted || getFamilyStatus(family) !== status) return;
+    normalizeMembers(family).forEach(member => all.push({member, family}));
+  });
+  const out = document.getElementById('workflowRecordsList');
+  if (!all.length) {
+    out.innerHTML = '<p style="color:#64748b;font-size:.85rem;">இந்தப் பிரிவில் உறுப்பினர்கள் இல்லை.</p>';
+    return;
+  }
+  out.innerHTML = all.map(({member, family}) => `
+    <div class="analytics-result-row">
+      <b>👤 ${escapeHtml(member.name || '')}</b> · Age: ${escapeHtml(member.dob ? calculateAgeFromDOB(member.dob) : member.age || 'N/A')}
+      <div style="font-size:.78rem;color:#475569;">Card #${escapeHtml(family.fNo)} · ${escapeHtml(family.anbiyam || '')} · ${escapeHtml(member.work || '')} · ${escapeHtml(member.phone || '')}</div>
+      <div class="inline-actions"><button type="button" style="background:#3e517a" onclick="loadFamilyIntoWorkspace('church_family_${escapeHtml(family.fNo)}')">Open Family</button></div>
+    </div>`).join('');
+}
 
 function toggleFamilyDirectoryView() {
   const panel = document.getElementById('quickCounterDirectoryView');
@@ -940,14 +977,13 @@ function toggleFamilyDirectoryView() {
     return;
   }
   listContainer.innerHTML = entries.map(([key, fam]) => `
-    <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:10px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+    <div style="background:#f8f9fa; border:1px solid #cbd5e1; border-radius:8px; padding:10px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
       <div>
         <b style="color:var(--primary-velvet);">Card #${escapeHtml(fam.fNo)}</b> (${escapeHtml(fam.anbiyam || 'No Unit')})<br>
-        <span style="font-size:0.78rem; color:#475569;">Members: <b>${normalizeMembers(fam).length}</b> | Addr: ${escapeHtml(fam.address || 'N/A')}</span>
+        <span style="font-size:0.75rem; color:#555;">Members: <b>${normalizeMembers(fam).length}</b> | Addr: ${escapeHtml(fam.address || 'N/A')}</span>
       </div>
       <div class="inline-actions">
-        <button type="button" style="background:#2563eb;" onclick="loadFamilyIntoWorkspace('${key}')">👁️ View</button>
-        <button type="button" style="background:#b91c1c;" onclick="exportSingleFamilyPDF('${key}')">📄 PDF</button>
+        <button type="button" style="background:#007bff;" onclick="loadFamilyIntoWorkspace('${key}')">👁️ View</button>
         <button type="button" class="btn-delete" onclick="deleteEntireFamilyRecord('${key}', '${escapeHtml(fam.fNo)}')">🗑️</button>
       </div>
     </div>`).join('');
@@ -968,9 +1004,9 @@ function togglePeopleDirectoryView() {
     return;
   }
   listContainer.innerHTML = allMembers.map(m => `
-    <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:9px; margin-bottom:6px;">
+    <div style="background:#f8f9fa; border:1px solid #cbd5e1; border-radius:6px; padding:8px; margin-bottom:6px;">
       <b>👤 ${escapeHtml(m.name)}</b> (Age: ${escapeHtml(m.age || 'N/A')})<br>
-      <span style="font-size:0.78rem; color:#475569;">Card: <b>#${escapeHtml(m.familyNo)}</b> | Unit: <b>${escapeHtml(m.anbiyam || 'N/A')}</b></span>
+      <span style="font-size:0.75rem; color:#555;">Card: <b>#${escapeHtml(m.familyNo)}</b> | Unit: <b>${escapeHtml(m.anbiyam || 'N/A')}</b></span>
     </div>`).join('');
 }
 
@@ -978,20 +1014,17 @@ function closeCounterDirectoryView() {
   document.getElementById('quickCounterDirectoryView').classList.add('hidden');
 }
 
-async function deleteEntireFamilyRecord(key, familyNo) {
+function deleteEntireFamilyRecord(key, familyNo) {
   if (!confirm(`⚠️ Family Card #${familyNo} பதிவை நிரந்தரமாக நீக்கவா?`)) return;
-  try {
-    await deleteRecordFromSupabase(familyNo);
-    delete masterDatabaseFile[key];
-    saveLocalDatabase();
-    updateParishDashboardCounters();
-    renderWorkflowRecords(currentWorkflowFilter);
-    if (currentEditingKey === key) resetForm();
-    document.getElementById('activeCardDisplayZone').innerHTML = '';
-    alert(`🗑️ Family Card #${familyNo} நீக்கப்பட்டது.`);
-  } catch (err) {
-    alert('❌ நீக்க முடியவில்லை: ' + err.message);
-  }
+  const tombstone = { fNo: String(familyNo), status: 'deleted', _deleted: true, _syncPending: true, updatedAt: new Date().toISOString() };
+  masterDatabaseFile[key] = tombstone;
+  saveLocalDatabase().catch(err => console.error('Local save failed:', err));
+  syncFamilyToCloud(tombstone);
+  updateParishDashboardCounters();
+  renderWorkflowRecords(currentWorkflowFilter || 'all');
+  if (currentEditingKey === key) resetForm();
+  document.getElementById('activeCardDisplayZone').innerHTML = '';
+  alert(`🗑️ Family Card #${familyNo} நீக்கப்பட்டது.`);
 }
 
 function togglePasswordVisibility(fieldId) {
@@ -1119,8 +1152,7 @@ function buildFamilyReportHtml(records, title, tamilTitle, separatePages) {
         </td>
       </tr>`).join('') : '<tr><td colspan="6">No members recorded.</td></tr>';
 
-    const photoSrc = family.familyPhoto || '';
-    const photoHtml = photoSrc ? `<img class="family-photo" src="${escapeHtml(photoSrc)}" alt="Family Photo">` : '';
+    const photoHtml = family.familyPhoto ? `<img class="family-photo" src="${escapeHtml(family.familyPhoto)}" alt="Family Photo">` : '';
     const pageBreakStyle = separatePages && idx < records.length - 1 ? 'page-break-after:always;break-after:page;' : '';
 
     return `<section class="family-card" style="${pageBreakStyle}">
@@ -1130,7 +1162,7 @@ function buildFamilyReportHtml(records, title, tamilTitle, separatePages) {
       </div>
       ${photoHtml}
       <p><b>Anbiyam:</b> ${escapeHtml(family.anbiyam || '--')} &nbsp; <b>Address:</b> ${escapeHtml(family.address || '--')}</p>
-      <p><b>Ref ID:</b> ${escapeHtml(family.loginId || '--')} ${family.locationUrl ? `&nbsp; | &nbsp; <b>Map:</b> ${escapeHtml(family.locationUrl)}` : ''}</p>
+      <p><b>Login ID:</b> ${escapeHtml(family.loginId || '--')} ${family.locationUrl ? `&nbsp; | &nbsp; <b>Map:</b> ${escapeHtml(family.locationUrl)}` : ''}</p>
       <table>
         <thead><tr><th>#</th><th>Name</th><th>Age</th><th>DOB</th><th>Profession</th><th>Phone</th></tr></thead>
         <tbody>${memberRows}</tbody>
@@ -1170,11 +1202,11 @@ function openPrintWindowWithHtml(html) {
   return true;
 }
 
-async function exportFamilyStatusPDF(status, separatePages) {
+function exportFamilyStatusPDF(status, separatePages) {
   const valid = status === 'draft' ? 'draft' : 'final';
   const records = Object.entries(masterDatabaseFile)
     .filter(([, f]) => f && !f._deleted && getFamilyStatus(f) === valid)
-    .map(([key, family]) => ({ key, family: { ...family } }))
+    .map(([key, family]) => ({ key, family }))
     .sort((a, b) => String(a.family.fNo || '').localeCompare(String(b.family.fNo || ''), undefined, { numeric: true }));
   if (!records.length) {
     alert(valid === 'draft' ? 'Draft பதிவுகள் இல்லை.' : 'Final பதிவுகள் இல்லை.');
@@ -1189,11 +1221,11 @@ async function exportFamilyStatusPDF(status, separatePages) {
   openPrintWindowWithHtml(html);
 }
 
-async function exportSeparateFamilyPDFs(status) {
+function exportSeparateFamilyPDFs(status) {
   const valid = status === 'draft' ? 'draft' : 'final';
   const records = Object.entries(masterDatabaseFile)
     .filter(([, f]) => f && !f._deleted && getFamilyStatus(f) === valid)
-    .map(([key, family]) => ({ key, family: { ...family } }))
+    .map(([key, family]) => ({ key, family }))
     .sort((a, b) => String(a.family.fNo || '').localeCompare(String(b.family.fNo || ''), undefined, { numeric: true }));
   if (!records.length) {
     alert(valid === 'draft' ? 'Draft பதிவுகள் இல்லை.' : 'Final பதிவுகள் இல்லை.');
@@ -1213,14 +1245,13 @@ async function exportSeparateFamilyPDFs(status) {
   });
 }
 
-async function exportSingleFamilyPDF(key) {
+function exportSingleFamilyPDF(key) {
   const family = masterDatabaseFile[key];
   if (!family || family._deleted) return alert('பதிவு கிடைக்கவில்லை.');
-  const copy = { ...family };
-  const status = getFamilyStatus(copy);
+  const status = getFamilyStatus(family);
   const html = buildFamilyReportHtml(
-    [{ key, family: copy }],
-    `FAMILY #${copy.fNo} (${status.toUpperCase()})`,
+    [{ key, family }],
+    `FAMILY #${family.fNo} (${status.toUpperCase()})`,
     status === 'draft' ? 'வரைவு குடும்பப் பதிவு' : 'இறுதி குடும்பப் பதிவு',
     false
   );
@@ -1231,6 +1262,30 @@ function exportOfflineDataFile() {
   const fileName = `Parish_Registry_Backup_${new Date().toISOString().slice(0, 10)}.json`;
   const jsonText = JSON.stringify(masterDatabaseFile, null, 2);
   const blob = new Blob([jsonText], { type: 'application/json;charset=utf-8' });
+
+  // Mobile Share API fallback when direct download is restricted
+  if (navigator.canShare && typeof File !== 'undefined') {
+    try {
+      const shareFile = new File([blob], fileName, { type: 'application/json' });
+      if (navigator.canShare({ files: [shareFile] })) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => {
+          a.remove();
+          URL.revokeObjectURL(url);
+        }, 1500);
+        return;
+      }
+    } catch (e) {
+      // Fallback below
+    }
+  }
+
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
@@ -1248,7 +1303,7 @@ function importOfflineDataFile(event) {
   const file = event.target.files && event.target.files[0];
   if (!file) return;
   const reader = new FileReader();
-  reader.onload = async function(e) {
+  reader.onload = function(e) {
     try {
       const raw = String(e.target.result || '').replace(/^\uFEFF/, '').trim();
       const imported = JSON.parse(raw);
@@ -1256,17 +1311,13 @@ function importOfflineDataFile(event) {
         throw new Error('Invalid structure');
       }
       masterDatabaseFile = { ...masterDatabaseFile, ...imported };
-      saveLocalDatabase();
-      for (const fam of Object.values(imported)) {
-        if (fam && !fam._deleted && fam.fNo) {
-          await upsertRecordToSupabase(fam, getFamilyStatus(fam));
-        }
-      }
+      saveLocalDatabase().catch(err => console.error('Import photo cache save failed:', err));
       updateParishDashboardCounters();
-      renderWorkflowRecords(currentWorkflowFilter);
-      alert("🎉 Import & Google Sheets Sync Successful! (.json)");
+      renderWorkflowRecords(currentWorkflowFilter || 'all');
+      Object.values(imported).forEach(f => { if (f && f.fNo) { f._syncPending = true; syncFamilyToCloud(f); } });
+      alert("🎉 Import Successful! Local Backup restored; Cloud Sync தொடங்கப்பட்டது.");
     } catch (err) {
-      alert("⚠️ Invalid JSON or Sync error: " + err.message);
+      alert("⚠️ Invalid JSON file. சரியான .json backup ஃபைலைத் தேர்ந்தெடுக்கவும்.");
     } finally {
       event.target.value = '';
     }
@@ -1274,24 +1325,21 @@ function importOfflineDataFile(event) {
   reader.readAsText(file, 'utf-8');
 }
 
-async function generateVisualDisplayBox(family, elementId, key) {
+function generateVisualDisplayBox(family, elementId, key) {
   const target = document.getElementById(elementId);
   const status = getFamilyStatus(family);
   const mList = normalizeMembers(family);
-  const heroSrc = family.familyPhoto || '';
-  const familyHeroHTML = heroSrc ? `<img src="${escapeHtml(heroSrc)}" class="family-hero-photo" alt="Family Portrait">` : '';
+  const familyHeroHTML = family.familyPhoto ? `<img src="${escapeHtml(family.familyPhoto)}" class="family-hero-photo" alt="Family Portrait">` : '';
 
-  const fallbackAvatar = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 24 24' fill='%23ccc'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>";
-
-  const memberCards = mList.map(m => {
-    const avatarSrc = m.photo || fallbackAvatar;
+  const membersCardsHTML = mList.length ? mList.map(m => {
+    const avatarSrc = m.photo || "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 24 24' fill='%23ccc'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>";
     const age = m.dob ? calculateAgeFromDOB(m.dob) : (m.age || 'N/A');
     return `
       <div class="visual-member-card">
         <img src="${escapeHtml(avatarSrc)}" class="member-avatar" alt="Avatar">
         <div class="member-details">
           <p class="member-name-heading">${escapeHtml(m.name)}</p>
-          <span style="font-size:0.8rem; color:#475569;">Age: <b>${escapeHtml(age)}</b> | Vocation: <b>${escapeHtml(m.work || '-')}</b></span>
+          <span style="font-size:0.8rem; color:#555;">Age: <b>${escapeHtml(age)}</b> | Vocation: <b>${escapeHtml(m.work || '-')}</b></span>
           <div class="sacramental-grid">
             <div class="sacrament-item">🎂 <b>DOB:</b> ${escapeHtml(m.dob || '-')}</div>
             <div class="sacrament-item">🕊️ <b>Bap:</b> ${escapeHtml(m.bap || '-')} ${m.bapPlace ? `(${escapeHtml(m.bapPlace)})` : ''}</div>
@@ -1302,21 +1350,18 @@ async function generateVisualDisplayBox(family, elementId, key) {
           </div>
         </div>
       </div>`;
-  });
+  }).join('') : `<p style="font-size:0.85rem; color:#777; font-style:italic;">No family members listed.</p>`;
 
-  const membersCardsHTML = memberCards.length
-    ? memberCards.join('')
-    : `<p style="font-size:0.85rem; color:#777; font-style:italic;">No family members listed.</p>`;
-
+  const pwdId = `pwd_${elementId}_${escapeHtml(family.fNo)}`;
   const locationButtonHTML = family.locationUrl
-    ? `<div style="margin-top:10px;"><a href="${escapeHtml(family.locationUrl)}" target="_blank" rel="noopener" style="display:inline-block;padding:10px 15px;background:#2563eb;color:white;text-decoration:none;border-radius:8px;font-weight:bold;font-size:0.85rem;">🗺️ Open Map & Navigate</a></div>`
+    ? `<div style="margin-top:10px;"><a href="${escapeHtml(family.locationUrl)}" target="_blank" rel="noopener" style="display:inline-block;padding:10px 15px;background:#4285F4;color:white;text-decoration:none;border-radius:8px;font-weight:bold;font-size:0.85rem;">🗺️ Open Map & Navigate</a></div>`
     : '';
 
   const actionsHTML = key ? `
     <div class="inline-actions" style="margin-top:12px;">
       ${status === 'final'
         ? `<button type="button" style="background:#d97706;" onclick="reopenFinalAsDraft('${key}')">↩ Admin: Reopen as Draft</button>`
-        : `<button type="button" style="background:#2563eb;" onclick="loadFamilyIntoWorkspace('${key}')">✏️ Continue Editing Draft</button>`}
+        : `<button type="button" style="background:#3e517a;" onclick="loadFamilyIntoWorkspace('${key}')">✏️ Continue Editing Draft</button>`}
       <button type="button" style="background:#b91c1c;" onclick="exportSingleFamilyPDF('${key}')">📄 Export This Family PDF</button>
       <button type="button" class="btn-delete" onclick="deleteEntireFamilyRecord('${key}', '${escapeHtml(family.fNo)}')">🗑️ Delete</button>
     </div>` : '';
@@ -1334,7 +1379,11 @@ async function generateVisualDisplayBox(family, elementId, key) {
       <div class="card-info-box">
         <b>⛪ Anbiyam Unit (NBM):</b> ${escapeHtml(family.anbiyam || 'Not Specified')}<br>
         <b>🏠 Address:</b> ${escapeHtml(family.address || 'Not Added')}<br>
-        <span style="font-size:0.78rem; color:#475569;">Ref ID: <b>${escapeHtml(family.loginId || '-')}</b></span>
+        <span style="font-size:0.78rem; color:#666;">
+          ID: <b>${escapeHtml(family.loginId)}</b> |
+          Pwd: <b id="${pwdId}" data-pwd="${escapeHtml(family.password)}">••••••</b>
+          <button type="button" style="width:auto;padding:2px 7px;font-size:0.72rem;background:#64748b;margin-left:4px;" onclick="toggleMaskedText('${pwdId}')">Show</button>
+        </span>
         ${locationButtonHTML}
       </div>
       ${membersCardsHTML}
@@ -1342,102 +1391,63 @@ async function generateVisualDisplayBox(family, elementId, key) {
     </div>`;
 }
 
-function buildSearchTerms(query) {
-  const q = query.toLowerCase().trim();
-  const terms = new Set([q]);
-  Object.entries(TAMIL_NAME_ALIASES).forEach(([ta, enList]) => {
-    if (q.includes(ta)) enList.forEach(en => terms.add(en));
-    enList.forEach(en => { if (q.includes(en)) terms.add(ta); });
-  });
-  return Array.from(terms);
+function toggleMaskedText(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = el.textContent === '••••••' ? el.dataset.pwd : '••••••';
 }
 
 function executeMasterSearch() {
-  const rawQuery = document.getElementById('adminSearchInput').value.trim();
+  const query = document.getElementById('adminSearchInput').value.toLowerCase().trim();
+  const minAgeText = document.getElementById('searchMinAge').value;
+  const maxAgeText = document.getElementById('searchMaxAge').value;
+  const minAge = minAgeText === '' ? 0 : Number(minAgeText);
+  const maxAge = maxAgeText === '' ? Infinity : Number(maxAgeText);
   const displayDiv = document.getElementById('searchResults');
   displayDiv.innerHTML = '';
-  if (!rawQuery) return alert("Please type a search term or use Tamil Voice.");
-  const terms = buildSearchTerms(rawQuery);
+  if (!query && minAgeText === '' && maxAgeText === '') return alert('தேட வேண்டிய பெயர், விவரம் அல்லது வயது வரம்பை உள்ளிடுங்கள்.');
   let matches = 0;
+  const terms = query.split(/\s+/).filter(Boolean);
 
   Object.entries(masterDatabaseFile).forEach(([key, family]) => {
     if (!family || family._deleted) return;
-    const mList = normalizeMembers(family);
-    const haystack = [family.fNo, family.anbiyam, family.address, ...mList.map(m => m.name)].join(' ').toLowerCase();
-    if (terms.some(t => haystack.includes(t))) {
-      matches++;
-      const status = getFamilyStatus(family);
-      const matchedNames = mList.filter(m => terms.some(t => (m.name || '').toLowerCase().includes(t))).map(m => m.name);
-      displayDiv.innerHTML += `
-        <div style="background:#ffffff; padding:10px 12px; margin-top:8px; border-radius:10px; border:1.5px solid #cbd5e1; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-          <div>
-            <b>Card #${escapeHtml(family.fNo)}</b> (${escapeHtml(family.anbiyam || 'General')})
-            <span class="status-pill ${status === 'draft' ? 'status-draft' : 'status-final'}">${status.toUpperCase()}</span>
-            ${matchedNames.length ? `<br><span style="font-size:0.78rem; color:#1d4ed8;">👤 பொருந்திய பெயர்கள்: <b>${escapeHtml(matchedNames.join(', '))}</b></span>` : ''}
-          </div>
-          <div class="inline-actions">
-            <button type="button" style="background:#2563eb;" onclick="loadFamilyIntoWorkspace('${key}')">✏️ Open</button>
-            <button type="button" style="background:#b91c1c;" onclick="exportSingleFamilyPDF('${key}')">📄 PDF</button>
-            <button type="button" class="btn-delete" onclick="deleteEntireFamilyRecord('${key}', '${escapeHtml(family.fNo)}')">🗑️</button>
-          </div>
-        </div>`;
-    }
+    const members = normalizeMembers(family);
+    const familyText = [
+      family.fNo, family.loginId, family.anbiyam, family.address, family.password,
+      ...members.flatMap(m => [m.name, m.work, m.phone, m.dob, m.bapPlace, m.commPlace, m.confPlace, m.marPlace, m.deathPlace])
+    ].join(' ').toLowerCase();
+    const textMatch = !terms.length || terms.every(term => familyText.includes(term));
+    const ageMatch = (minAgeText === '' && maxAgeText === '') || members.some(m => {
+      const age = Number(m.dob ? calculateAgeFromDOB(m.dob) : m.age);
+      return Number.isFinite(age) && age >= minAge && age <= maxAge;
+    });
+    if (!textMatch || !ageMatch) return;
+    matches++;
+    const status = getFamilyStatus(family);
+    displayDiv.innerHTML += `
+      <div class="analytics-result-row">
+        <b>Family Card #${escapeHtml(family.fNo)}</b> — ${escapeHtml(family.anbiyam || 'General')}
+        <span class="status-pill ${status === 'draft' ? 'status-draft' : 'status-final'}">${status.toUpperCase()}</span>
+        <div style="font-size:.78rem;color:#475569;margin-top:4px;">${members.length} உறுப்பினர்கள் · ${escapeHtml(family.address || '')}</div>
+        <div class="inline-actions">
+          <button type="button" style="background:#3e517a;" onclick="loadFamilyIntoWorkspace('${key}')">📂 Open Family</button>
+        </div>
+      </div>`;
   });
-  if (!matches) displayDiv.innerHTML = `<p style="color:#dc2626; font-size:0.84rem; font-weight:700; margin-top:8px;">No matching record found for "${escapeHtml(rawQuery)}".</p>`;
+  if (!matches) displayDiv.innerHTML = '<p style="color:#b91c1c;font-size:.85rem;">பொருந்தும் குடும்பப் பதிவு கிடைக்கவில்லை.</p>';
+}
+function clearMasterSearch() {
+  document.getElementById('adminSearchInput').value = '';
+  document.getElementById('searchMinAge').value = '';
+  document.getElementById('searchMaxAge').value = '';
+  document.getElementById('searchResults').innerHTML = '';
 }
 
-function startTamilVoiceControl() {
-  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-  const statusEl = document.getElementById('voiceStatusText');
-  const btn = document.getElementById('voiceSearchBtn');
-  if (!SpeechRecognition) return alert('Google Chrome / Edge பயன்படுத்தவும்.');
-
-  const recognition = new SpeechRecognition();
-  recognition.lang = 'ta-IN';
-  recognition.interimResults = false;
-  recognition.maxAlternatives = 1;
-  btn.innerText = '🛑 கேட்கிறேன்...';
-  btn.style.background = '#d97706';
-  statusEl.innerText = 'பேசுங்கள்...';
-
-  recognition.onresult = event => {
-    const transcript = event.results[0][0].transcript.trim();
-    statusEl.innerText = `நீங்கள் சொன்னது: "${transcript}"`;
-    handleVoiceCommand(transcript);
-  };
-  recognition.onerror = event => { statusEl.innerText = `Voice பிழை: ${event.error}`; };
-  recognition.onend = () => {
-    btn.innerText = '🎤 தமிழ் Voice';
-    btn.style.background = 'linear-gradient(135deg,#e11d48,#be123c)';
-  };
-  recognition.start();
-}
-
-function handleVoiceCommand(text) {
-  const lower = text.toLowerCase();
-  const numberMatch = lower.match(/\d+/);
-  const wantsOpen = /ஓபன்|திற|காட்டு|open|show/.test(lower);
-  if (numberMatch && wantsOpen) {
-    const cardNo = numberMatch[0];
-    const key = 'church_family_' + cardNo;
-    document.getElementById('adminSearchInput').value = cardNo;
-    if (masterDatabaseFile[key] && !masterDatabaseFile[key]._deleted) {
-      loadFamilyIntoWorkspace(key);
-      return;
-    }
-    executeMasterSearch();
-    return;
-  }
-  const cleaned = text.replace(/ஃபேமிலி|குடும்பம்|குடும்ப|பேர்|உள்ளவங்க|இருக்கவங்க|எல்லாரையும்|சொல்லு|தேடு|எடு/g, '').trim();
-  document.getElementById('adminSearchInput').value = cleaned || (numberMatch ? numberMatch[0] : text);
-  executeMasterSearch();
-}
-
-async function loadFamilyIntoWorkspace(key, forceDraftOpen) {
+function loadFamilyIntoWorkspace(key, forceDraftOpen) {
   const family = masterDatabaseFile[key];
   if (!family || family._deleted) return;
   const status = getFamilyStatus(family);
-  await generateVisualDisplayBox(family, 'activeCardDisplayZone', key);
+  generateVisualDisplayBox(family, 'activeCardDisplayZone', key);
   if (status === 'final' && !forceDraftOpen) {
     currentEditingKey = key;
     currentRecordStatus = 'final';
@@ -1457,21 +1467,20 @@ async function loadFamilyIntoWorkspace(key, forceDraftOpen) {
   document.getElementById('houseLocationUrl').value = family.locationUrl || '';
 
   const heroPrev = document.getElementById('familyHeroPhotoPreview');
-  temporaryFamilyPhotoPreviewData = "";
   if (family.familyPhoto) {
     document.getElementById('familyHeroPhotoUrl').value = family.familyPhoto.startsWith('http') ? family.familyPhoto : '';
     heroPrev.src = family.familyPhoto;
     heroPrev.style.display = 'block';
-    temporaryFamilyPhotoPath = family.familyPhoto;
+    temporaryFamilyPhotoBase64 = family.familyPhoto;
   } else {
     document.getElementById('familyHeroPhotoUrl').value = '';
     heroPrev.style.display = 'none';
-    temporaryFamilyPhotoPath = '';
+    temporaryFamilyPhotoBase64 = '';
   }
 
   tempFamily.members = JSON.parse(JSON.stringify(normalizeMembers(family)));
   renderMembersList();
-  showFamilySaveFeedback(`📝 Draft திறக்கப்பட்டது (${tempFamily.members.length} உறுப்பினர்கள்).`, '#b45309');
+  showFamilySaveFeedback(`📝 Draft திறக்கப்பட்டது (${tempFamily.members.length} உறுப்பினர்கள்). திருத்திய பிறகு SAVE FAMILY DRAFT அல்லது FINAL SUBMISSION கொடுக்கவும்.`, '#b45309');
   closeCounterDirectoryView();
 }
 
@@ -1481,11 +1490,10 @@ function openMemberFormForNew() {
   document.getElementById('memberForm').classList.remove('hidden');
   document.querySelectorAll('#memberForm input').forEach(el => el.value = '');
   document.getElementById('memberPhotoPreview').style.display = 'none';
-  temporaryMemberPhotoPreviewData = "";
-  temporaryMemberPhotoPath = "";
+  temporaryMemberPhotoBase64 = "";
 }
 
-async function editMember(index) {
+function editMember(index) {
   editingMemberIndex = index;
   const m = tempFamily.members[index];
   document.getElementById('memberFormTitle').innerText = "✏️ Edit Member Profile";
@@ -1496,18 +1504,19 @@ async function editMember(index) {
     mConf:'conf', mConfPlace:'confPlace', mMar:'mar', mMarPlace:'marPlace',
     mDeath:'death', mDeathPlace:'deathPlace'
   };
-  Object.entries(map).forEach(([id, prop]) => { document.getElementById(id).value = m[prop] || ''; });
+  Object.entries(map).forEach(([id, prop]) => {
+    document.getElementById(id).value = m[prop] || '';
+  });
   updateMemberAgeFromDOB();
   const prev = document.getElementById('memberPhotoPreview');
-  temporaryMemberPhotoPreviewData = "";
   if (m.photo) {
     document.getElementById('memberPhotoUrl').value = m.photo.startsWith('http') ? m.photo : '';
-    temporaryMemberPhotoPath = m.photo;
+    temporaryMemberPhotoBase64 = m.photo;
     prev.src = m.photo;
     prev.style.display = 'block';
   } else {
     document.getElementById('memberPhotoUrl').value = '';
-    temporaryMemberPhotoPath = '';
+    temporaryMemberPhotoBase64 = '';
     prev.style.display = 'none';
   }
 }
@@ -1533,7 +1542,7 @@ function saveMemberToTemp() {
     marPlace: document.getElementById('mMarPlace').value.trim(),
     death: document.getElementById('mDeath').value,
     deathPlace: document.getElementById('mDeathPlace').value.trim(),
-    photo: temporaryMemberPhotoPreviewData || photoUrl || temporaryMemberPhotoPath || ''
+    photo: photoUrl || temporaryMemberPhotoBase64 || ''
   };
   if (editingMemberIndex >= 0) tempFamily.members[editingMemberIndex] = memberObj;
   else tempFamily.members.push(memberObj);
@@ -1546,10 +1555,10 @@ function renderMembersList() {
     <div class="member-row">
       <span><b>${escapeHtml(m.name)}</b> (Age: ${escapeHtml(m.age || 'N/A')}) ${m.photo ? '🖼️' : ''}</span>
       <div class="inline-actions" style="margin:0;">
-        <button type="button" style="background:#2563eb;" onclick="editMember(${idx})">✏️</button>
-        <button type="button" style="background:#dc2626;" onclick="deleteMember(${idx})">❌</button>
+        <button type="button" style="background:#007bff;" onclick="editMember(${idx})">✏️</button>
+        <button type="button" style="background:#dc3545;" onclick="deleteMember(${idx})">❌</button>
       </div>
-    </div>`).join('') || '<i style="color:#64748b;">No individuals attached yet.</i>';
+    </div>`).join('') || '<i style="color:#7f786a;">No individuals attached yet.</i>';
 }
 
 function deleteMember(index) {
@@ -1562,10 +1571,8 @@ function resetForm() {
   currentRecordStatus = 'new';
   updateWorkspaceBadge();
   tempFamily = { members: [] };
-  temporaryFamilyPhotoPath = "";
-  temporaryFamilyPhotoPreviewData = "";
-  temporaryMemberPhotoPath = "";
-  temporaryMemberPhotoPreviewData = "";
+  temporaryFamilyPhotoBase64 = "";
+  temporaryMemberPhotoBase64 = "";
   document.getElementById('familyHeroPhotoPreview').style.display = 'none';
   document.getElementById('activeCardDisplayZone').innerHTML = '';
   document.getElementById('gpsStatus').innerText = '';
@@ -1576,6 +1583,7 @@ function resetForm() {
   document.getElementById('famPassword').value = "Carmel";
   renderMembersList();
 }
+
 
 document.getElementById('fNo').addEventListener('keyup', function() {
   if (!currentEditingKey) {
